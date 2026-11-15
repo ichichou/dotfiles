@@ -230,7 +230,22 @@ rules:
 
   # Regular Threshold Milliseconds {{{
 
-  # RG -> ・
+  # RG -> ・ / •
+
+  # -- 日本語入力時: ・
+  - type: basic
+    from:
+      simultaneous:
+      - key_code: r
+      - key_code: g
+    to:
+    - key_code: quote
+      modifiers:
+      - shift
+      repeat: false
+    conditions: *ja
+
+  # -- 英語入力時: •
   - type: basic
     from:
       simultaneous:
@@ -238,16 +253,28 @@ rules:
       - key_code: g
     to:
     - key_code: japanese_kana
-      conditions: *en
+    - key_code: backslash
+    - key_code: grave_accent_and_tilde
+    - key_code: japanese_eisuu
+      repeat: false
+    conditions: *en
+
+  # RF -> ・ / • (代替)
+
+  # -- 日本語入力時: ・
+  - type: basic
+    from:
+      simultaneous:
+      - key_code: r
+      - key_code: f
+    to:
     - key_code: quote
       modifiers:
       - shift
       repeat: false
-    - key_code: japanese_eisuu
-      repeat: false
-      conditions: *en
+    conditions: *ja
 
-  # RF -> ・ (代替)
+  # -- 英語入力時: •
   - type: basic
     from:
       simultaneous:
@@ -255,14 +282,11 @@ rules:
       - key_code: f
     to:
     - key_code: japanese_kana
-      conditions: *en
-    - key_code: quote
-      modifiers:
-      - shift
-      repeat: false
+    - key_code: backslash
+    - key_code: grave_accent_and_tilde
     - key_code: japanese_eisuu
       repeat: false
-      conditions: *en
+    conditions: *en
 
   # UH -> /
   - type: basic
@@ -281,6 +305,8 @@ rules:
       - key_code: f
       - key_code: b
     to:
+    - key_code: backslash
+      conditions: *ja
     - key_code: "1"
       modifiers:
       - shift
@@ -293,6 +319,8 @@ rules:
       - key_code: f
       - key_code: v
     to:
+    - key_code: backslash
+      conditions: *ja
     - key_code: "1"
       modifiers:
       - shift
@@ -305,6 +333,8 @@ rules:
       - key_code: j
       - key_code: "n"
     to:
+    - key_code: backslash
+      conditions: *ja
     - key_code: slash
       modifiers:
       - shift
