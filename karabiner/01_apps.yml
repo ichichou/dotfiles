@@ -698,6 +698,20 @@ rules:
   #     bundle_identifiers:
   #     - "company.thebrowser.dia"
 
+  # LShift-LCmd-B -> Invalid
+  # ブックマークバーの表示切替を無効化。
+  - type: basic
+    from:
+      key_code: b
+      modifiers:
+        mandatory:
+        - left_shift
+        - left_command
+    conditions:
+    - type: frontmost_application_if
+      bundle_identifiers:
+      - "company.thebrowser.dia"
+
 # }}}
 
 # Finder {{{
