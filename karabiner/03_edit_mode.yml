@@ -192,7 +192,87 @@ rules:
 
   # Edit Mode 2 {{{
 
-  # Left: W + E
+  # # Left: W + E
+  # - type: basic
+  #   from:
+  #     simultaneous:
+  #     - key_code: w
+  #     - key_code: e
+  #     modifiers:
+  #       optional:
+  #       - any
+  #     simultaneous_options:
+  #       to_after_key_up:
+  #       - set_variable:
+  #           name: edit_2
+  #           value: false
+  #   to:
+  #   - set_variable:
+  #       name: edit_2
+  #       value: true
+  #   to_if_alone:
+  #   - key_code: escape
+  #   parameters: *threshold_ms
+  #
+  # # Right: I + O
+  # - type: basic
+  #   from:
+  #     simultaneous:
+  #     - key_code: i
+  #     - key_code: o
+  #     modifiers:
+  #       optional:
+  #       - any
+  #     simultaneous_options:
+  #       to_after_key_up:
+  #       - set_variable:
+  #           name: edit_2
+  #           value: false
+  #   to:
+  #   - set_variable:
+  #       name: edit_2
+  #       value: true
+  #   to_if_alone:
+  #   - key_code: tab
+  #   parameters: *threshold_ms
+
+  # Left: W + E (W -> E)
+  - type: basic
+    from:
+      simultaneous:
+      - key_code: w
+      - key_code: e
+      modifiers:
+        optional:
+        - any
+      simultaneous_options:
+        key_down_order: strict
+        to_after_key_up:
+        - set_variable:
+            name: edit_2
+            value: false
+    to:
+    - set_variable:
+        name: edit_2
+        value: true
+    to_if_alone:
+    # 英語入力時
+    - key_code: w
+      conditions: *en
+    - key_code: e
+      conditions: *en
+    # 日本語入力時
+    - key_code: "n"
+      conditions: *ja
+    - key_code: i
+      conditions: *ja
+    - key_code: h
+      conditions: *ja
+    - key_code: a
+      conditions: *ja
+    parameters: *threshold_ms
+
+  # Left: W + E (E -> W)
   - type: basic
     from:
       simultaneous:
@@ -211,10 +291,59 @@ rules:
         name: edit_2
         value: true
     to_if_alone:
-    - key_code: escape
+    # 英語入力時
+    - key_code: e
+      conditions: *en
+    - key_code: w
+      conditions: *en
+    # 日本語入力時
+    - key_code: h
+      conditions: *ja
+    - key_code: a
+      conditions: *ja
+    - key_code: "n"
+      conditions: *ja
+    - key_code: i
+      conditions: *ja
     parameters: *threshold_ms
 
-  # Right: I + O
+  # Right: I + O (I -> O)
+  - type: basic
+    from:
+      simultaneous:
+      - key_code: i
+      - key_code: o
+      modifiers:
+        optional:
+        - any
+      simultaneous_options:
+        key_down_order: strict
+        to_after_key_up:
+        - set_variable:
+            name: edit_2
+            value: false
+    to:
+    - set_variable:
+        name: edit_2
+        value: true
+    to_if_alone:
+    # 英語入力時
+    - key_code: i
+      conditions: *en
+    - key_code: o
+      conditions: *en
+    # 日本語入力時
+    - key_code: k
+      conditions: *ja
+    - key_code: o
+      conditions: *ja
+    - key_code: g
+      conditions: *ja
+    - key_code: a
+      conditions: *ja
+    parameters: *threshold_ms
+
+  # Right: I + O (O -> I)
   - type: basic
     from:
       simultaneous:
@@ -233,150 +362,21 @@ rules:
         name: edit_2
         value: true
     to_if_alone:
-    - key_code: tab
+    # 英語入力時
+    - key_code: o
+      conditions: *en
+    - key_code: i
+      conditions: *en
+    # 日本語入力時
+    - key_code: g
+      conditions: *ja
+    - key_code: a
+      conditions: *ja
+    - key_code: k
+      conditions: *ja
+    - key_code: o
+      conditions: *ja
     parameters: *threshold_ms
-
-  # # Left: W + E (W -> E)
-  # - type: basic
-  #   from:
-  #     simultaneous:
-  #     - key_code: w
-  #     - key_code: e
-  #     modifiers:
-  #       optional:
-  #       - any
-  #     simultaneous_options:
-  #       key_down_order: strict
-  #       to_after_key_up:
-  #       - set_variable:
-  #           name: edit_2
-  #           value: false
-  #   to:
-  #   - set_variable:
-  #       name: edit_2
-  #       value: true
-  #   to_if_alone:
-  #   # 英語入力時
-  #   - key_code: w
-  #     conditions: *en
-  #   - key_code: e
-  #     conditions: *en
-  #   # 日本語入力時
-  #   - key_code: "n"
-  #     conditions: *ja
-  #   - key_code: i
-  #     conditions: *ja
-  #   - key_code: h
-  #     conditions: *ja
-  #   - key_code: a
-  #     conditions: *ja
-  #   parameters: *threshold_ms
-  #
-  # # Left: W + E (E -> W)
-  # - type: basic
-  #   from:
-  #     simultaneous:
-  #     - key_code: w
-  #     - key_code: e
-  #     modifiers:
-  #       optional:
-  #       - any
-  #     simultaneous_options:
-  #       to_after_key_up:
-  #       - set_variable:
-  #           name: edit_2
-  #           value: false
-  #   to:
-  #   - set_variable:
-  #       name: edit_2
-  #       value: true
-  #   to_if_alone:
-  #   # 英語入力時
-  #   - key_code: e
-  #     conditions: *en
-  #   - key_code: w
-  #     conditions: *en
-  #   # 日本語入力時
-  #   - key_code: h
-  #     conditions: *ja
-  #   - key_code: a
-  #     conditions: *ja
-  #   - key_code: "n"
-  #     conditions: *ja
-  #   - key_code: i
-  #     conditions: *ja
-  #   parameters: *threshold_ms
-
-  # # Right: I + O (I -> O)
-  # - type: basic
-  #   from:
-  #     simultaneous:
-  #     - key_code: i
-  #     - key_code: o
-  #     modifiers:
-  #       optional:
-  #       - any
-  #     simultaneous_options:
-  #       key_down_order: strict
-  #       to_after_key_up:
-  #       - set_variable:
-  #           name: edit_2
-  #           value: false
-  #   to:
-  #   - set_variable:
-  #       name: edit_2
-  #       value: true
-  #   to_if_alone:
-  #   # 英語入力時
-  #   - key_code: i
-  #     conditions: *en
-  #   - key_code: o
-  #     conditions: *en
-  #   # 日本語入力時
-  #   - key_code: k
-  #     conditions: *ja
-  #   - key_code: o
-  #     conditions: *ja
-  #   - key_code: g
-  #     conditions: *ja
-  #   - key_code: a
-  #     conditions: *ja
-  #   parameters: *threshold_ms
-  #
-  # # Right: I + O (O -> I)
-  # - type: basic
-  #   from:
-  #     simultaneous:
-  #     - key_code: i
-  #     - key_code: o
-  #     modifiers:
-  #       optional:
-  #       - any
-  #     simultaneous_options:
-  #       to_after_key_up:
-  #       - set_variable:
-  #           name: edit_2
-  #           value: false
-  #   to:
-  #   - set_variable:
-  #       name: edit_2
-  #       value: true
-  #   to_if_alone:
-  #   # 英語入力時
-  #   - key_code: o
-  #     conditions: *en
-  #   - key_code: i
-  #     conditions: *en
-  #   # 日本語入力時
-  #   - key_code: g
-  #     conditions: *ja
-  #   - key_code: a
-  #     conditions: *ja
-  #   - key_code: k
-  #     conditions: *ja
-  #   - key_code: o
-  #     conditions: *ja
-  #   parameters: *threshold_ms
 
   # }}}
 
