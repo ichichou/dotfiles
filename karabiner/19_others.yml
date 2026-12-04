@@ -184,7 +184,7 @@ rules:
       conditions: *ja
     - key_code: semicolon
       modifiers:
-      - shift
+      - left_shift
     - key_code: japanese_kana
       conditions: *ja
 
@@ -203,7 +203,7 @@ rules:
     to:
     - key_code: spacebar
       modifiers:
-      - control
+      - left_control
     - key_code: japanese_eisuu
       repeat: true
 
@@ -222,12 +222,12 @@ rules:
     to:
     - key_code: left_shift
       modifiers:
-      - control
+      - left_control
       repeat: false
     to_if_alone:
     - key_code: spacebar
       modifiers:
-      - control
+      - left_control
     - key_code: japanese_eisuu
       repeat: true
 # }}}

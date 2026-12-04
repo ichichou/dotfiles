@@ -301,7 +301,7 @@ rules:
     to:
     - key_code: h
       modifiers:
-      - command
+      - left_command
       repeat: false
 
   # }}}

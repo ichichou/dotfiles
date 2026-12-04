@@ -109,10 +109,10 @@ rules:
     to:
     - key_code: "9"
       modifiers:
-      - shift
+      - left_shift
     - key_code: "0"
       modifiers:
-      - shift
+      - left_shift
     - key_code: left_arrow
       repeat: false
 
@@ -144,12 +144,12 @@ rules:
       conditions: *ja
     - key_code: open_bracket
       modifiers:
-      - shift
+      - left_shift
     - key_code: backslash
       conditions: *ja
     - key_code: close_bracket
       modifiers:
-      - shift
+      - left_shift
     - key_code: left_arrow
       repeat: false
 
@@ -163,11 +163,11 @@ rules:
     to:
     - key_code: quote
       modifiers:
-      - shift
+      - left_shift
       conditions: *en
     - key_code: quote
       modifiers:
-      - shift
+      - left_shift
       conditions: *en
     - key_code: backslash
       conditions: *ja
@@ -189,10 +189,10 @@ rules:
     to:
     - key_code: open_bracket
       modifiers:
-      - shift
+      - left_shift
     - key_code: close_bracket
       modifiers:
-      - shift
+      - left_shift
     - key_code: left_arrow
       repeat: false
 
@@ -241,7 +241,7 @@ rules:
     to:
     - key_code: quote
       modifiers:
-      - shift
+      - left_shift
       repeat: false
     conditions: *ja
 
@@ -270,7 +270,7 @@ rules:
     to:
     - key_code: quote
       modifiers:
-      - shift
+      - left_shift
       repeat: false
     conditions: *ja
 
@@ -309,7 +309,7 @@ rules:
       conditions: *ja
     - key_code: "1"
       modifiers:
-      - shift
+      - left_shift
       repeat: false
 
   # FV -> ! (代替)
@@ -323,7 +323,7 @@ rules:
       conditions: *ja
     - key_code: "1"
       modifiers:
-      - shift
+      - left_shift
       repeat: false
 
   # JN -> ?
@@ -337,7 +337,7 @@ rules:
       conditions: *ja
     - key_code: slash
       modifiers:
-      - shift
+      - left_shift
       repeat: false
 
   # }}}
@@ -381,7 +381,7 @@ rules:
     to:
     - key_code: spacebar
       modifiers:
-      - control
+      - left_control
       repeat: false
 
   # Q + W -> Hyper-E

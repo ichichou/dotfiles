@@ -36,10 +36,10 @@ rules:
     to:
     - key_code: up_arrow
       modifiers:
-      - shift
-      - control
-      - option
-      - command
+      - left_shift
+      - left_control
+      - left_option
+      - left_command
     conditions: *g_pro
 
   # Button 5 -> Mission Control
@@ -49,10 +49,10 @@ rules:
     to:
     - key_code: up_arrow
       modifiers:
-      - shift
-      - control
-      - option
-      - command
+      - left_shift
+      - left_control
+      - left_option
+      - left_command
     conditions: *g_pro
 
 # }}}

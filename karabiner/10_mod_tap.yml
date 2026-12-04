@@ -121,7 +121,7 @@ rules:
     to_if_alone:
     - key_code: r
       modifiers:
-      - shift
+      - left_shift
       halt: true
     to_if_held_down:
     - key_code: japanese_kana
@@ -135,7 +135,7 @@ rules:
       to_if_canceled:
       - key_code: r
         modifiers:
-        - shift
+        - left_shift
     conditions: *en
     parameters: *mod_tap_threshold_ms
 
@@ -277,7 +277,7 @@ rules:
     - key_code: backslash
     - key_code: semicolon
       modifiers:
-      - shift
+      - left_shift
       repeat: false
     conditions: *symbol
 
@@ -302,7 +302,7 @@ rules:
     - key_code: backslash
     - key_code: quote
       modifiers:
-      - shift
+      - left_shift
       repeat: false
     conditions: *symbol
 
@@ -357,7 +357,7 @@ rules:
     - key_code: backslash
     - key_code: comma
       modifiers:
-      - shift
+      - left_shift
       repeat: false
     conditions: *symbol
 
@@ -372,7 +372,7 @@ rules:
     - key_code: backslash
     - key_code: period
       modifiers:
-      - shift
+      - left_shift
       repeat: false
     conditions: *symbol
 
@@ -397,7 +397,7 @@ rules:
     - key_code: backslash
     - key_code: slash
       modifiers:
-      - shift
+      - left_shift
       repeat: false
     conditions: *symbol
 
@@ -432,7 +432,7 @@ rules:
     - key_code: backslash
     - key_code: open_bracket
       modifiers:
-      - shift
+      - left_shift
       repeat: false
     conditions: *symbol
 
@@ -447,7 +447,7 @@ rules:
     - key_code: backslash
     - key_code: close_bracket
       modifiers:
-      - shift
+      - left_shift
       repeat: false
     conditions: *symbol
 
@@ -462,7 +462,7 @@ rules:
     - key_code: backslash
     - key_code: "9"
       modifiers:
-      - shift
+      - left_shift
       repeat: false
     conditions: *symbol
 
@@ -477,7 +477,7 @@ rules:
     - key_code: backslash
     - key_code: "0"
       modifiers:
-      - shift
+      - left_shift
       repeat: false
     conditions: *symbol
 
@@ -489,7 +489,7 @@ rules:
     - key_code: backslash
     - key_code: "9"
       modifiers:
-      - shift
+      - left_shift
       repeat: false
     conditions: *symbol
 
@@ -501,7 +501,7 @@ rules:
     - key_code: backslash
     - key_code: "0"
       modifiers:
-      - shift
+      - left_shift
       repeat: false
     conditions: *symbol
 

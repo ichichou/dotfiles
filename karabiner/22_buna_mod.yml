@@ -15,7 +15,7 @@ aliases:
     - shift
 
 - to/modifiers: &to_shift
-  - shift
+  - left_shift
 
 - parameters: &delay_ms_to_cancel_shifted
     basic.to_delayed_action_delay_milliseconds: 5000

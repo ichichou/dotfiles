@@ -26,7 +26,7 @@ aliases:
     - shift
 
 - to/modifiers: &to_shift
-  - shift
+  - left_shift
 
 # Conditions -------------------------------------
 

@@ -87,7 +87,7 @@ rules:
     to:
     - key_code: equal_sign
       modifiers:
-      - shift
+      - left_shift
     conditions: *symbol
 
   # E -> _
@@ -98,7 +98,7 @@ rules:
     to:
     - key_code: hyphen
       modifiers:
-      - shift
+      - left_shift
     conditions: *symbol
 
   # R -> !
@@ -109,7 +109,7 @@ rules:
     to:
     - key_code: "1"
       modifiers:
-      - shift
+      - left_shift
     conditions: *symbol
 
   # T -> |
@@ -120,7 +120,7 @@ rules:
     to:
     - key_code: backslash
       modifiers:
-      - shift
+      - left_shift
     conditions: *symbol
 
   # Y -> /
@@ -144,7 +144,7 @@ rules:
     to:
     - key_code: "7"
       modifiers:
-      - shift
+      - left_shift
     conditions: *symbol
 
   # I -> ^
@@ -155,7 +155,7 @@ rules:
     to:
     - key_code: "6"
       modifiers:
-      - shift
+      - left_shift
     conditions: *symbol
 
   # O -> $
@@ -166,7 +166,7 @@ rules:
     to:
     - key_code: "4"
       modifiers:
-      - shift
+      - left_shift
     conditions: *symbol
 
   # P -> ,
@@ -194,7 +194,7 @@ rules:
     to:
     - key_code: "8"
       modifiers:
-      - shift
+      - left_shift
     conditions: *symbol
 
   # S -> =
@@ -232,7 +232,7 @@ rules:
     to:
     - key_code: "2"
       modifiers:
-      - shift
+      - left_shift
     conditions: *symbol
 
   # H -> ~
@@ -243,7 +243,7 @@ rules:
     to:
     - key_code: grave_accent_and_tilde
       modifiers:
-      - shift
+      - left_shift
     conditions: *symbol
 
   # J -> 1
@@ -263,7 +263,7 @@ rules:
     to:
     - key_code: "5"
       modifiers:
-      - shift
+      - left_shift
     conditions: *symbol
 
   # L -> #
@@ -274,7 +274,7 @@ rules:
     to:
     - key_code: "3"
       modifiers:
-      - shift
+      - left_shift
     conditions: *symbol
 
   # Semicolon -> :
@@ -287,7 +287,7 @@ rules:
       conditions: *ja
     - key_code: semicolon
       modifiers:
-      - shift
+      - left_shift
     - key_code: japanese_kana
       conditions: *ja
     conditions: *symbol

@@ -391,8 +391,8 @@ rules:
     to:
     - key_code: c
       modifiers:
-      - shift
-      - command
+      - left_shift
+      - left_command
       repeat: false
     conditions: *edit_1
 
@@ -403,7 +403,7 @@ rules:
     to:
     - key_code: "9"
       modifiers:
-      - shift
+      - left_shift
     conditions: *edit_1
 
   # E -> )
@@ -413,7 +413,7 @@ rules:
     to:
     - key_code: "0"
       modifiers:
-      - shift
+      - left_shift
     conditions: *edit_1
 
   # R -> Ctrl-Tab
@@ -423,7 +423,7 @@ rules:
     to:
     - key_code: tab
       modifiers:
-      - control
+      - left_control
       repeat: false
     conditions: *edit_1
 
@@ -434,8 +434,8 @@ rules:
     to:
     - key_code: t
       modifiers:
-      - shift
-      - command
+      - left_shift
+      - left_command
       repeat: false
     conditions: *edit_1
 
@@ -446,8 +446,8 @@ rules:
     to:
     - key_code: a
       modifiers:
-      - shift
-      - command
+      - left_shift
+      - left_command
       repeat: false
     conditions: *edit_1
 
@@ -474,8 +474,8 @@ rules:
     to:
     - key_code: v
       modifiers:
-      - command
-      - control
+      - left_command
+      - left_control
       repeat: false
     conditions: *edit_1
 
@@ -486,8 +486,8 @@ rules:
     to:
     - key_code: s
       modifiers:
-      - command
-      - control
+      - left_command
+      - left_control
       repeat: false
     conditions: *edit_1
 
@@ -498,8 +498,8 @@ rules:
     to:
     - key_code: z
       modifiers:
-      - shift
-      - command
+      - left_shift
+      - left_command
       repeat: false
     conditions: *edit_1
 
@@ -510,7 +510,7 @@ rules:
     to:
     - key_code: x
       modifiers:
-      - command
+      - left_command
       repeat: false
     conditions: *edit_1
 
@@ -521,7 +521,7 @@ rules:
     to:
     - key_code: c
       modifiers:
-      - command
+      - left_command
       repeat: false
     conditions: *edit_1
 
@@ -532,8 +532,8 @@ rules:
     to:
     - key_code: v
       modifiers:
-      - shift
-      - command
+      - left_shift
+      - left_command
       repeat: false
     conditions: *edit_1
 
@@ -544,7 +544,7 @@ rules:
     to:
     - key_code: v
       modifiers:
-      - command
+      - left_command
       repeat: false
     conditions: *edit_1
 
@@ -559,7 +559,7 @@ rules:
     to:
     - key_code: tab
       modifiers:
-      - command
+      - left_command
       repeat: false
     conditions: *edit_1
 
@@ -570,7 +570,7 @@ rules:
     to:
     - key_code: tab
       modifiers:
-      - control
+      - left_control
       repeat: false
     conditions: *edit_1
 
@@ -581,7 +581,7 @@ rules:
     to:
     - key_code: open_bracket
       modifiers:
-      - shift
+      - left_shift
     conditions: *edit_1
 
   # O -> }
@@ -591,7 +591,7 @@ rules:
     to:
     - key_code: close_bracket
       modifiers:
-      - shift
+      - left_shift
     conditions: *edit_1
 
   # P -> Cmd-]
@@ -601,7 +601,7 @@ rules:
     to:
     - key_code: close_bracket
       modifiers:
-      - command
+      - left_command
       repeat: false
     conditions: *edit_1
 
@@ -612,8 +612,8 @@ rules:
     to:
     - key_code: open_bracket
       modifiers:
-      - shift
-      - control
+      - left_shift
+      - left_control
       repeat: false
     conditions: *edit_1
 
@@ -680,7 +680,7 @@ rules:
     to:
     - key_code: open_bracket
       modifiers:
-      - command
+      - left_command
       repeat: false
     conditions: *edit_1
 
@@ -691,8 +691,8 @@ rules:
     to:
     - key_code: close_bracket
       modifiers:
-      - shift
-      - control
+      - left_shift
+      - left_control
       repeat: false
     conditions: *edit_1
 
@@ -719,7 +719,7 @@ rules:
     to:
     - key_code: a
       modifiers:
-      - control
+      - left_control
       repeat: false
     conditions: *edit_1
 
@@ -730,7 +730,7 @@ rules:
     to:
     - key_code: e
       modifiers:
-      - control
+      - left_control
       repeat: false
     conditions: *edit_1
 
@@ -741,7 +741,7 @@ rules:
     to:
     - key_code: grave_accent_and_tilde
       modifiers:
-      - command
+      - left_command
     conditions: *edit_1
 
   # }}}
@@ -789,8 +789,8 @@ rules:
     to:
     - key_code: u
       modifiers:
-      - control
-      - option
+      - left_control
+      - left_option
       repeat: false
     conditions: *edit_2
 
@@ -801,8 +801,8 @@ rules:
     to:
     - key_code: i
       modifiers:
-      - control
-      - option
+      - left_control
+      - left_option
       repeat: false
     conditions: *edit_2
 
@@ -813,9 +813,9 @@ rules:
     to:
     - key_code: c
       modifiers:
-      - shift
-      - control
-      - option
+      - left_shift
+      - left_control
+      - left_option
       repeat: false
     conditions: *edit_2
 
@@ -826,7 +826,7 @@ rules:
     to:
     - key_code: "1"
       modifiers:
-      - control
+      - left_control
       repeat: false
     conditions: *edit_2
 
@@ -837,8 +837,8 @@ rules:
     to:
     - key_code: left_arrow
       modifiers:
-      - control
-      - option
+      - left_control
+      - left_option
       repeat: false
     conditions: *edit_2
 
@@ -849,8 +849,8 @@ rules:
     to:
     - key_code: j
       modifiers:
-      - control
-      - option
+      - left_control
+      - left_option
       repeat: false
     conditions: *edit_2
 
@@ -861,8 +861,8 @@ rules:
     to:
     - key_code: k
       modifiers:
-      - control
-      - option
+      - left_control
+      - left_option
       repeat: false
     conditions: *edit_2
 
@@ -873,8 +873,8 @@ rules:
     to:
     - key_code: right_arrow
       modifiers:
-      - control
-      - option
+      - left_control
+      - left_option
       repeat: false
     conditions: *edit_2
 
@@ -885,7 +885,7 @@ rules:
     to:
     - key_code: "2"
       modifiers:
-      - control
+      - left_control
       repeat: false
     conditions: *edit_2
 
@@ -896,8 +896,8 @@ rules:
     to:
     - key_code: z
       modifiers:
-      - control
-      - option
+      - left_control
+      - left_option
       repeat: false
     conditions: *edit_2
 
@@ -908,8 +908,8 @@ rules:
     to:
     - key_code: x
       modifiers:
-      - control
-      - option
+      - left_control
+      - left_option
       repeat: false
     conditions: *edit_2
 
@@ -920,8 +920,8 @@ rules:
     to:
     - key_code: v
       modifiers:
-      - control
-      - option
+      - left_control
+      - left_option
       repeat: false
     conditions: *edit_2
 
@@ -932,8 +932,8 @@ rules:
     to:
     - key_code: b
       modifiers:
-      - control
-      - option
+      - left_control
+      - left_option
       repeat: false
     conditions: *edit_2
 
@@ -944,7 +944,7 @@ rules:
     to:
     - key_code: "3"
       modifiers:
-      - control
+      - left_control
       repeat: false
     conditions: *edit_2
 
@@ -959,7 +959,7 @@ rules:
     to:
     - key_code: "4"
       modifiers:
-      - control
+      - left_control
       repeat: false
     conditions: *edit_2
 
@@ -970,9 +970,9 @@ rules:
     to:
     - key_code: c
       modifiers:
-      - shift
-      - control
-      - option
+      - left_shift
+      - left_control
+      - left_option
       repeat: false
     conditions: *edit_2
 
@@ -983,7 +983,7 @@ rules:
     to:
     - key_code: up_arrow
       modifiers:
-      - option
+      - left_option
       repeat: false
     conditions: *edit_2
 
@@ -994,8 +994,8 @@ rules:
     to:
     - key_code: open_bracket
       modifiers:
-      - shift
-      - command
+      - left_shift
+      - left_command
       repeat: false
     conditions: *edit_2
 
@@ -1030,7 +1030,7 @@ rules:
     to:
     - key_code: "5"
       modifiers:
-      - control
+      - left_control
       repeat: false
     conditions: *edit_2
 
@@ -1041,8 +1041,8 @@ rules:
     to:
     - key_code: c
       modifiers:
-      - control
-      - option
+      - left_control
+      - left_option
       repeat: false
     conditions: *edit_2
 
@@ -1053,7 +1053,7 @@ rules:
     to:
     - key_code: down_arrow
       modifiers:
-      - option
+      - left_option
       repeat: false
     conditions: *edit_2
 
@@ -1064,8 +1064,8 @@ rules:
     to:
     - key_code: close_bracket
       modifiers:
-      - shift
-      - command
+      - left_shift
+      - left_command
       repeat: false
     conditions: *edit_2
 
@@ -1082,9 +1082,9 @@ rules:
     to:
     - key_code: return_or_enter
       modifiers:
-      - shift
-      - control
-      - option
+      - left_shift
+      - left_control
+      - left_option
     conditions: *edit_2
 
   # N -> Ctrl-6
@@ -1094,7 +1094,7 @@ rules:
     to:
     - key_code: "6"
       modifiers:
-      - control
+      - left_control
       repeat: false
     conditions: *edit_2
 
@@ -1105,8 +1105,8 @@ rules:
     to:
     - key_code: return_or_enter
       modifiers:
-      - control
-      - option
+      - left_control
+      - left_option
       repeat: false
     conditions: *edit_2
 
@@ -1117,9 +1117,9 @@ rules:
     to:
     - key_code: return_or_enter
       modifiers:
-      - shift
-      - control
-      - option
+      - left_shift
+      - left_control
+      - left_option
     conditions: *edit_2
 
   # . -> Invalid
@@ -1145,8 +1145,8 @@ rules:
     to:
     - key_code: delete_or_backspace
       modifiers:
-      - control
-      - option
+      - left_control
+      - left_option
       repeat: false
     conditions: *edit_2
 
@@ -1157,9 +1157,9 @@ rules:
     to:
     - key_code: return_or_enter
       modifiers:
-      - shift
-      - control
-      - option
+      - left_shift
+      - left_control
+      - left_option
     conditions: *edit_2
 
   # }}}

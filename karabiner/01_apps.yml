@@ -53,8 +53,8 @@ rules:
     to:
     - key_code: h
       modifiers:
-      - shift
-      - command
+      - left_shift
+      - left_command
       repeat: false
     conditions:
     - type: frontmost_application_if
@@ -71,7 +71,7 @@ rules:
     to:
     - key_code: w
       modifiers:
-      - command
+      - left_command
       repeat: false
     conditions:
     - type: frontmost_application_if
@@ -96,8 +96,8 @@ rules:
     to:
     - key_code: right_arrow
       modifiers:
-      - command
-      - control
+      - left_command
+      - left_control
       repeat: false
     conditions:
     - type: frontmost_application_if
@@ -115,8 +115,8 @@ rules:
     to:
     - key_code: right_arrow
       modifiers:
-      - command
-      - control
+      - left_command
+      - left_control
       repeat: false
     conditions:
     - type: frontmost_application_if
@@ -135,8 +135,8 @@ rules:
     to:
     - key_code: left_arrow
       modifiers:
-      - command
-      - control
+      - left_command
+      - left_control
       repeat: false
     conditions:
     - type: frontmost_application_if
@@ -154,8 +154,8 @@ rules:
     to:
     - key_code: left_arrow
       modifiers:
-      - command
-      - control
+      - left_command
+      - left_control
       repeat: false
     conditions:
     - type: frontmost_application_if
@@ -174,8 +174,8 @@ rules:
     to:
     - key_code: up_arrow
       modifiers:
-      - command
-      - control
+      - left_command
+      - left_control
       repeat: true
     conditions:
     - type: frontmost_application_if
@@ -193,8 +193,8 @@ rules:
     to:
     - key_code: up_arrow
       modifiers:
-      - command
-      - control
+      - left_command
+      - left_control
       repeat: true
     conditions:
     - type: frontmost_application_if
@@ -213,8 +213,8 @@ rules:
     to:
     - key_code: down_arrow
       modifiers:
-      - command
-      - control
+      - left_command
+      - left_control
       repeat: true
     conditions:
     - type: frontmost_application_if
@@ -232,8 +232,8 @@ rules:
     to:
     - key_code: down_arrow
       modifiers:
-      - command
-      - control
+      - left_command
+      - left_control
       repeat: true
     conditions:
     - type: frontmost_application_if
@@ -252,8 +252,8 @@ rules:
     to:
     - key_code: right_arrow
       modifiers:
-      - command
-      - option
+      - left_command
+      - left_option
       repeat: false
     conditions:
     - type: frontmost_application_if
@@ -270,8 +270,8 @@ rules:
     to:
     - key_code: left_arrow
       modifiers:
-      - command
-      - option
+      - left_command
+      - left_option
       repeat: false
     conditions:
     - type: frontmost_application_if
@@ -291,8 +291,8 @@ rules:
     to:
     - key_code: "0"
       modifiers:
-      - control
-      - command
+      - left_control
+      - left_command
       repeat: false
     conditions:
     - type: frontmost_application_if
@@ -310,8 +310,8 @@ rules:
     to:
     - key_code: "9"
       modifiers:
-      - control
-      - command
+      - left_control
+      - left_command
       repeat: false
     conditions:
     - type: frontmost_application_if
@@ -333,7 +333,7 @@ rules:
     to:
     - key_code: return_or_enter
       modifiers:
-      - command
+      - left_command
       repeat: false
     conditions:
     - type: frontmost_application_if
@@ -350,8 +350,8 @@ rules:
     to:
     - key_code: g
       modifiers:
-      - option
-      - command
+      - left_option
+      - left_command
       repeat: false
     conditions:
     - type: frontmost_application_if
@@ -368,12 +368,12 @@ rules:
     to:
     - key_code: left_shift
       modifiers:
-      - command
+      - left_command
     to_if_alone:
     - key_code: d
       modifiers:
-      - shift
-      - command
+      - left_shift
+      - left_command
     conditions:
     - type: frontmost_application_if
       bundle_identifiers:
@@ -389,8 +389,8 @@ rules:
     to:
     - key_code: k
       modifiers:
-      - shift
-      - command
+      - left_shift
+      - left_command
       repeat: false
     conditions:
     - type: frontmost_application_if
@@ -407,7 +407,7 @@ rules:
     to:
     - key_code: down_arrow
       modifiers:
-      - command
+      - left_command
       repeat: false
     conditions:
     - type: frontmost_application_if
@@ -423,7 +423,7 @@ rules:
     to:
     - key_code: up_arrow
       modifiers:
-      - command
+      - left_command
       repeat: false
     conditions:
     - type: frontmost_application_if
@@ -441,9 +441,9 @@ rules:
     to:
     - key_code: v
       modifiers:
-      - shift
-      - option
-      - command
+      - left_shift
+      - left_option
+      - left_command
       repeat: false
     conditions:
     - type: frontmost_application_if
@@ -460,7 +460,7 @@ rules:
     to:
     - key_code: e
       modifiers:
-      - command
+      - left_command
     - key_code: japanese_eisuu
       repeat: false
     conditions:
@@ -479,7 +479,7 @@ rules:
     to:
     - key_code: s
       modifiers:
-      - command
+      - left_command
       repeat: false
     conditions:
     - type: frontmost_application_if
@@ -513,7 +513,7 @@ rules:
     to:
     - key_code: v
       modifiers:
-      - command
+      - left_command
     conditions:
     - type: frontmost_application_if
       bundle_identifiers:
@@ -530,12 +530,12 @@ rules:
     to:
     - key_code: left_control
       modifiers:
-      - command
+      - left_command
     to_if_alone:
     - key_code: s
       modifiers:
-      - shift
-      - command
+      - left_shift
+      - left_command
     conditions:
     - type: frontmost_application_if
       bundle_identifiers:
@@ -556,7 +556,7 @@ rules:
     to:
     - key_code: v
       modifiers:
-      - command
+      - left_command
     conditions:
     - type: frontmost_application_if
       bundle_identifiers:
@@ -572,7 +572,7 @@ rules:
     to:
     - key_code: b
       modifiers:
-      - command
+      - left_command
     conditions:
     - type: frontmost_application_if
       bundle_identifiers:
@@ -589,8 +589,8 @@ rules:
     to:
     - key_code: m
       modifiers:
-      - option
-      - command
+      - left_option
+      - left_command
     conditions:
     - type: frontmost_application_if
       bundle_identifiers:
@@ -611,7 +611,7 @@ rules:
     to:
       - key_code: v
         modifiers:
-        - command
+        - left_command
     conditions:
     - type: frontmost_application_if
       bundle_identifiers:
@@ -656,8 +656,8 @@ rules:
     to:
     - key_code: m
       modifiers:
-      - option
-      - command
+      - left_option
+      - left_command
     conditions:
     - type: frontmost_application_if
       bundle_identifiers:
@@ -673,7 +673,7 @@ rules:
     to:
     - key_code: w
       modifiers:
-      - command
+      - left_command
       repeat: false
     conditions:
     - type: frontmost_application_if
@@ -739,7 +739,7 @@ rules:
     to:
     - key_code: v
       modifiers:
-      - command
+      - left_command
     conditions:
     - type: frontmost_application_if
       bundle_identifiers:
@@ -760,7 +760,7 @@ rules:
     to:
     - key_code: "n"
       modifiers:
-      - control
+      - left_control
     conditions:
     - type: frontmost_application_if
       bundle_identifiers:
@@ -775,7 +775,7 @@ rules:
     to:
     - key_code: p
       modifiers:
-      - control
+      - left_control
     conditions:
     - type: frontmost_application_if
       bundle_identifiers:
@@ -792,7 +792,7 @@ rules:
     to:
     - key_code: u
       modifiers:
-      - control
+      - left_control
     conditions:
     - type: frontmost_application_if
       bundle_identifiers:
@@ -951,7 +951,7 @@ rules:
     to:
     - key_code: "n"
       modifiers:
-      - control
+      - left_control
     conditions:
     - type: frontmost_application_if
       bundle_identifiers:
@@ -966,7 +966,7 @@ rules:
     to:
     - key_code: p
       modifiers:
-      - control
+      - left_control
     conditions:
     - type: frontmost_application_if
       bundle_identifiers:
@@ -986,7 +986,7 @@ rules:
     to:
     - key_code: k
       modifiers:
-      - command
+      - left_command
     - key_code: japanese_eisuu
       repeat: false
     conditions:
@@ -1004,7 +1004,7 @@ rules:
     to:
     - key_code: k
       modifiers:
-      - command
+      - left_command
     - key_code: japanese_eisuu
       repeat: false
     conditions:
@@ -1022,7 +1022,7 @@ rules:
     to:
     - key_code: down_arrow
       modifiers:
-      - command
+      - left_command
       repeat: false
     conditions:
     - type: frontmost_application_if
@@ -1038,7 +1038,7 @@ rules:
     to:
     - key_code: up_arrow
       modifiers:
-      - command
+      - left_command
       repeat: false
     conditions:
     - type: frontmost_application_if
@@ -1060,8 +1060,8 @@ rules:
     to_if_alone:
     - key_code: i
       modifiers:
-      - shift
-      - control
+      - left_shift
+      - left_control
     conditions:
     - type: frontmost_application_if
       bundle_identifiers:
@@ -1077,7 +1077,7 @@ rules:
     to:
     - key_code: left_arrow
       modifiers:
-      - shift
+      - left_shift
       repeat: true
     conditions:
     - type: variable_if
@@ -1093,7 +1093,7 @@ rules:
     to:
     - key_code: down_arrow
       modifiers:
-      - shift
+      - left_shift
       repeat: true
     conditions:
     - type: variable_if
@@ -1109,7 +1109,7 @@ rules:
     to:
     - key_code: up_arrow
       modifiers:
-      - shift
+      - left_shift
       repeat: true
     conditions:
     - type: variable_if
@@ -1125,7 +1125,7 @@ rules:
     to:
     - key_code: right_arrow
       modifiers:
-      - shift
+      - left_shift
       repeat: true
     conditions:
     - type: variable_if
@@ -1161,7 +1161,7 @@ rules:
     to:
     - key_code: left_arrow
       modifiers:
-      - option
+      - left_option
       repeat: true
     conditions:
     - type: variable_if
@@ -1177,7 +1177,7 @@ rules:
     to:
     - key_code: down_arrow
       modifiers:
-      - option
+      - left_option
       repeat: true
     conditions:
     - type: variable_if
@@ -1193,7 +1193,7 @@ rules:
     to:
     - key_code: up_arrow
       modifiers:
-      - option
+      - left_option
       repeat: true
     conditions:
     - type: variable_if
@@ -1209,7 +1209,7 @@ rules:
     to:
     - key_code: right_arrow
       modifiers:
-      - option
+      - left_option
       repeat: true
     conditions:
     - type: variable_if
@@ -1227,7 +1227,7 @@ rules:
     to:
     - key_code: left_arrow
       modifiers:
-      - option
+      - left_option
       repeat: true
     conditions:
     - type: frontmost_application_if
@@ -1244,7 +1244,7 @@ rules:
     to:
     - key_code: down_arrow
       modifiers:
-      - option
+      - left_option
       repeat: true
     conditions:
     - type: frontmost_application_if
@@ -1261,7 +1261,7 @@ rules:
     to:
     - key_code: up_arrow
       modifiers:
-      - option
+      - left_option
       repeat: true
     conditions:
     - type: frontmost_application_if
@@ -1278,7 +1278,7 @@ rules:
     to:
     - key_code: right_arrow
       modifiers:
-      - option
+      - left_option
       repeat: true
     conditions:
     - type: frontmost_application_if
@@ -1295,7 +1295,7 @@ rules:
     to:
     - key_code: left_arrow
       modifiers:
-      - option
+      - left_option
       repeat: true
     conditions:
     - type: frontmost_application_if
@@ -1311,7 +1311,7 @@ rules:
     to:
     - key_code: down_arrow
       modifiers:
-      - option
+      - left_option
       repeat: true
     conditions:
     - type: frontmost_application_if
@@ -1327,7 +1327,7 @@ rules:
     to:
     - key_code: up_arrow
       modifiers:
-      - option
+      - left_option
       repeat: true
     conditions:
     - type: frontmost_application_if
@@ -1343,7 +1343,7 @@ rules:
     to:
     - key_code: right_arrow
       modifiers:
-      - option
+      - left_option
       repeat: true
     conditions:
     - type: frontmost_application_if
@@ -1535,7 +1535,7 @@ rules:
     to:
     - key_code: end
       modifiers:
-      - shift
+      - left_shift
       repeat: false
     - key_code: delete_or_backspace
       repeat: false
@@ -1554,7 +1554,7 @@ rules:
     to:
     - key_code: end
       modifiers:
-      - shift
+      - left_shift
       repeat: false
     - key_code: delete_or_backspace
       repeat: false
@@ -1573,7 +1573,7 @@ rules:
     to:
     - key_code: end
       modifiers:
-      - shift
+      - left_shift
       repeat: false
     - key_code: delete_or_backspace
       repeat: false
@@ -1596,8 +1596,8 @@ rules:
     to:
     - key_code: up_arrow
       modifiers:
-      - shift
-      - command
+      - left_shift
+      - left_command
       repeat: true
     conditions:
     - type: frontmost_application_if
@@ -1614,8 +1614,8 @@ rules:
     to:
     - key_code: down_arrow
       modifiers:
-      - shift
-      - command
+      - left_shift
+      - left_command
       repeat: true
     conditions:
     - type: frontmost_application_if
@@ -1633,8 +1633,8 @@ rules:
     to:
     - key_code: up_arrow
       modifiers:
-      - shift
-      - command
+      - left_shift
+      - left_command
       repeat: true
     conditions:
     - type: frontmost_application_if
@@ -1652,8 +1652,8 @@ rules:
     to:
     - key_code: down_arrow
       modifiers:
-      - shift
-      - command
+      - left_shift
+      - left_command
       repeat: true
     conditions:
     - type: frontmost_application_if
@@ -1671,8 +1671,8 @@ rules:
     to:
     - key_code: h
       modifiers:
-      - control
-      - command
+      - left_control
+      - left_command
       repeat: false
     conditions:
     - type: frontmost_application_if
@@ -1690,7 +1690,7 @@ rules:
     to:
     - key_code: l
       modifiers:
-      - command
+      - left_command
       repeat: false
     conditions:
     - type: frontmost_application_if
@@ -1707,8 +1707,8 @@ rules:
     to:
     - key_code: u
       modifiers:
-      - shift
-      - command
+      - left_shift
+      - left_command
       repeat: false
     conditions:
     - type: frontmost_application_if
@@ -1725,7 +1725,7 @@ rules:
     to:
     - key_code: return_or_enter
       modifiers:
-      - command
+      - left_command
       repeat: false
     conditions:
     - type: frontmost_application_if
@@ -1747,7 +1747,7 @@ rules:
     to_if_alone:
     - key_code: backslash
       modifiers:
-      - command
+      - left_command
     conditions:
     - type: frontmost_application_if
       bundle_identifiers:
@@ -1763,8 +1763,8 @@ rules:
     to:
     - key_code: down_arrow
       modifiers:
-      - shift
-      - command
+      - left_shift
+      - left_command
       repeat: true
     conditions:
     - type: variable_if
@@ -1781,8 +1781,8 @@ rules:
     to:
     - key_code: up_arrow
       modifiers:
-      - shift
-      - command
+      - left_shift
+      - left_command
       repeat: true
     conditions:
     - type: variable_if
@@ -1800,8 +1800,8 @@ rules:
     to:
     - key_code: h
       modifiers:
-      - option
-      - command
+      - left_option
+      - left_command
       repeat: true
     conditions:
     - type: frontmost_application_if
@@ -1843,7 +1843,7 @@ rules:
     to:
     - key_code: hyphen
       modifiers:
-      - option
+      - left_option
     conditions:
     - type: frontmost_application_if
       bundle_identifiers:
@@ -1860,8 +1860,8 @@ rules:
     to:
     - key_code: c
       modifiers:
-      - shift
-      - command
+      - left_shift
+      - left_command
     conditions:
     - type: frontmost_application_if
       bundle_identifiers:
@@ -1878,7 +1878,7 @@ rules:
     to:
     - key_code: down_arrow
       modifiers:
-      - option
+      - left_option
     conditions:
     - type: frontmost_application_if
       bundle_identifiers:
@@ -1893,7 +1893,7 @@ rules:
     to:
     - key_code: up_arrow
       modifiers:
-      - option
+      - left_option
     conditions:
     - type: frontmost_application_if
       bundle_identifiers:
@@ -1911,7 +1911,7 @@ rules:
     to:
     - key_code: down_arrow
       modifiers:
-      - option
+      - left_option
     conditions:
     - type: frontmost_application_if
       bundle_identifiers:
@@ -1927,7 +1927,7 @@ rules:
     to:
     - key_code: up_arrow
       modifiers:
-      - option
+      - left_option
     conditions:
     - type: frontmost_application_if
       bundle_identifiers:
@@ -1945,8 +1945,8 @@ rules:
     to:
     - key_code: down_arrow
       modifiers:
-      - option
-      - command
+      - left_option
+      - left_command
     conditions:
     - type: frontmost_application_if
       bundle_identifiers:
@@ -1962,8 +1962,8 @@ rules:
     to:
     - key_code: up_arrow
       modifiers:
-      - option
-      - command
+      - left_option
+      - left_command
     conditions:
     - type: frontmost_application_if
       bundle_identifiers:
@@ -1982,8 +1982,8 @@ rules:
     to:
     - key_code: down_arrow
       modifiers:
-      - option
-      - command
+      - left_option
+      - left_command
     conditions:
     - type: frontmost_application_if
       bundle_identifiers:
@@ -2000,8 +2000,8 @@ rules:
     to:
     - key_code: up_arrow
       modifiers:
-      - option
-      - command
+      - left_option
+      - left_command
     conditions:
     - type: frontmost_application_if
       bundle_identifiers:
@@ -2124,7 +2124,7 @@ rules:
     to:
     - key_code: k
       modifiers:
-      - command
+      - left_command
     - key_code: japanese_eisuu
       repeat: false
     conditions:
@@ -2142,7 +2142,7 @@ rules:
     to:
     - key_code: k
       modifiers:
-      - command
+      - left_command
     - key_code: japanese_eisuu
       repeat: false
     conditions:
@@ -2161,8 +2161,8 @@ rules:
     to:
     - key_code: d
       modifiers:
-      - shift
-      - command
+      - left_shift
+      - left_command
       repeat: false
     conditions:
     - type: frontmost_application_if
@@ -2181,7 +2181,7 @@ rules:
     to:
     - key_code: "3"
       modifiers:
-      - control
+      - left_control
       repeat: false
     conditions:
     - type: frontmost_application_if
@@ -2202,7 +2202,7 @@ rules:
     to:
     - key_code: k
       modifiers:
-      - command
+      - left_command
     - key_code: japanese_eisuu
       repeat: false
     conditions:
@@ -2220,7 +2220,7 @@ rules:
     to:
     - key_code: k
       modifiers:
-      - command
+      - left_command
     - key_code: japanese_eisuu
       repeat: false
     conditions:
@@ -2238,7 +2238,7 @@ rules:
     to:
     - key_code: down_arrow
       modifiers:
-      - command
+      - left_command
       repeat: false
     conditions:
     - type: frontmost_application_if
@@ -2254,7 +2254,7 @@ rules:
     to:
     - key_code: up_arrow
       modifiers:
-      - command
+      - left_command
       repeat: false
     conditions:
     - type: frontmost_application_if
@@ -2275,7 +2275,7 @@ rules:
     to:
     - key_code: k
       modifiers:
-      - command
+      - left_command
     conditions:
     - type: frontmost_application_if
       bundle_identifiers:
@@ -2291,7 +2291,7 @@ rules:
     to:
     - key_code: up_arrow
       modifiers:
-      - option
+      - left_option
     conditions:
     - type: frontmost_application_if
       bundle_identifiers:
@@ -2307,7 +2307,7 @@ rules:
     to:
     - key_code: down_arrow
       modifiers:
-      - option
+      - left_option
     conditions:
     - type: frontmost_application_if
       bundle_identifiers:
@@ -2323,7 +2323,7 @@ rules:
     to:
     - key_code: up_arrow
       modifiers:
-      - command
+      - left_command
     conditions:
     - type: frontmost_application_if
       bundle_identifiers:
@@ -2339,7 +2339,7 @@ rules:
     to:
     - key_code: down_arrow
       modifiers:
-      - command
+      - left_command
     conditions:
     - type: frontmost_application_if
       bundle_identifiers:
@@ -2355,8 +2355,8 @@ rules:
     to:
     - key_code: r
       modifiers:
-      - shift
-      - command
+      - left_shift
+      - left_command
     conditions:
     - type: frontmost_application_if
       bundle_identifiers:
@@ -2413,7 +2413,7 @@ rules:
     to:
     - key_code: tab
       modifiers:
-      - shift
+      - left_shift
       repeat: false
     conditions:
     - type: frontmost_application_if
@@ -2431,7 +2431,7 @@ rules:
     to:
     - key_code: tab
       modifiers:
-      - shift
+      - left_shift
       repeat: false
     conditions:
     - type: frontmost_application_if
@@ -2450,8 +2450,8 @@ rules:
     to:
     - key_code: up_arrow
       modifiers:
-      - shift
-      - command
+      - left_shift
+      - left_command
       repeat: false
     conditions:
     - type: frontmost_application_if
@@ -2469,8 +2469,8 @@ rules:
     to:
     - key_code: up_arrow
       modifiers:
-      - shift
-      - command
+      - left_shift
+      - left_command
       repeat: false
     conditions:
     - type: frontmost_application_if
@@ -2489,8 +2489,8 @@ rules:
     to:
     - key_code: down_arrow
       modifiers:
-      - shift
-      - command
+      - left_shift
+      - left_command
       repeat: false
     conditions:
     - type: frontmost_application_if
@@ -2508,8 +2508,8 @@ rules:
     to:
     - key_code: down_arrow
       modifiers:
-      - shift
-      - command
+      - left_shift
+      - left_command
       repeat: false
     conditions:
     - type: frontmost_application_if
@@ -2528,7 +2528,7 @@ rules:
     to:
     - key_code: down_arrow
       modifiers:
-      - command
+      - left_command
       repeat: false
     conditions:
     - type: frontmost_application_if
@@ -2545,7 +2545,7 @@ rules:
     to:
     - key_code: up_arrow
       modifiers:
-      - command
+      - left_command
       repeat: false
     conditions:
     - type: frontmost_application_if
@@ -2565,7 +2565,7 @@ rules:
     to:
     - key_code: period
       modifiers:
-      - command
+      - left_command
       repeat: false
     conditions:
     - type: frontmost_application_if
@@ -2583,7 +2583,7 @@ rules:
     to:
     - key_code: comma
       modifiers:
-      - command
+      - left_command
       repeat: false
     conditions:
     - type: frontmost_application_if
@@ -2620,8 +2620,8 @@ rules:
     to:
     - key_code: delete_or_backspace
       modifiers:
-      - shift
-      - command
+      - left_shift
+      - left_command
       repeat: false
     conditions:
     - type: frontmost_application_if
