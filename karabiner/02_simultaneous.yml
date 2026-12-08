@@ -344,27 +344,27 @@ rules:
 
   # Short Threshold Milliseconds {{{
 
-  # EF -> Eisuu
-  - type: basic
-    from:
-      simultaneous:
-      - key_code: e
-      - key_code: f
-    to:
-    - key_code: japanese_eisuu
-      repeat: false
-    parameters: *short_threshold_ms
-
-  # JI -> Kana
-  - type: basic
-    from:
-      simultaneous:
-      - key_code: j
-      - key_code: i
-    to:
-    - key_code: japanese_kana
-      repeat: false
-    parameters: *short_threshold_ms
+  # # EF -> Eisuu
+  # - type: basic
+  #   from:
+  #     simultaneous:
+  #     - key_code: e
+  #     - key_code: f
+  #   to:
+  #   - key_code: japanese_eisuu
+  #     repeat: false
+  #   parameters: *short_threshold_ms
+  #
+  # # JI -> Kana
+  # - type: basic
+  #   from:
+  #     simultaneous:
+  #     - key_code: j
+  #     - key_code: i
+  #   to:
+  #   - key_code: japanese_kana
+  #     repeat: false
+  #   parameters: *short_threshold_ms
 
   # }}}
 
