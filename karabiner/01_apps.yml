@@ -563,6 +563,7 @@ rules:
       - "com.anthropic.claudefordesktop"
 
   # [Claude] LCmd-S -> Cmd-B
+  # サイドバーの表示／非表示
   - type: basic
     from:
       key_code: s
@@ -578,7 +579,8 @@ rules:
       bundle_identifiers:
       - "com.anthropic.claudefordesktop"
 
-  # [Claude] LShift-LCmd-M -> Opt-Cmd-B
+  # [Claude] LShift-LCmd-M -> Opt-Cmd-M
+  # コメント
   - type: basic
     from:
       key_code: m
