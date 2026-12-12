@@ -36,6 +36,8 @@ aliases:
 
 - parameters: &threshold_ms
     basic.simultaneous_threshold_milliseconds: 40
+    basic.to_if_alone_timeout_milliseconds: 150
+    basic.to_if_held_down_threshold_milliseconds: 150
 
 # }}}
 
@@ -45,11 +47,11 @@ rules:
 - description: "3. Edit Mode"
   manipulators:
 
-# Edit Mode Keys ---------------------------------
+# Edit Mode Keys {{{
 
   # Edit Mode 1 {{{
 
-  # Left: S + D (S -> D)
+  # Left: S + D (S -> D) {{{
   - type: basic
     from:
       simultaneous:
@@ -60,15 +62,8 @@ rules:
         - any
       simultaneous_options:
         key_down_order: strict
-        to_after_key_up:
-        - set_variable:
-            name: edit_1
-            value: false
-    to:
-    - set_variable:
-        name: edit_1
-        value: true
     to_if_alone:
+    # 英語: 'sd', 日本語: 'とか' {{{
     # 英語入力時
     - key_code: s
       conditions: *en
@@ -83,9 +78,16 @@ rules:
       conditions: *ja
     - key_code: a
       conditions: *ja
+    # }}}
+    to:
+    - set_variable:
+        name: edit_1
+        value: true
+        key_up_value: false
     parameters: *threshold_ms
+  # }}}
 
-  # Left: S + D (D -> S)
+  # Left: S + D (D -> S) {{{
   - type: basic
     from:
       simultaneous:
@@ -94,16 +96,8 @@ rules:
       modifiers:
         optional:
         - any
-      simultaneous_options:
-        to_after_key_up:
-        - set_variable:
-            name: edit_1
-            value: false
-    to:
-    - set_variable:
-        name: edit_1
-        value: true
     to_if_alone:
+    # 英語: 'ds', 日本語: 'かと' {{{
     # 英語入力時
     - key_code: d
       conditions: *en
@@ -118,9 +112,16 @@ rules:
       conditions: *ja
     - key_code: o
       conditions: *ja
+    # }}}
+    to:
+    - set_variable:
+        name: edit_1
+        value: true
+        key_up_value: false
     parameters: *threshold_ms
+  # }}}
 
-  # Right: K + L (K -> L)
+  # Right: K + L (K -> L) {{{
   - type: basic
     from:
       simultaneous:
@@ -131,15 +132,8 @@ rules:
         - any
       simultaneous_options:
         key_down_order: strict
-        to_after_key_up:
-        - set_variable:
-            name: edit_1
-            value: false
-    to:
-    - set_variable:
-        name: edit_1
-        value: true
     to_if_alone:
+    # 英語: 'kl', 日本語: 'いし' {{{
     # 英語入力時
     - key_code: k
       conditions: *en
@@ -152,9 +146,16 @@ rules:
       conditions: *ja
     - key_code: i
       conditions: *ja
+    # }}}
+    to:
+    - set_variable:
+        name: edit_1
+        value: true
+        key_up_value: false
     parameters: *threshold_ms
+  # }}}
 
-  # Right: K + L (L -> K)
+  # Right: K + L (L -> K) {{{
   - type: basic
     from:
       simultaneous:
@@ -163,16 +164,8 @@ rules:
       modifiers:
         optional:
         - any
-      simultaneous_options:
-        to_after_key_up:
-        - set_variable:
-            name: edit_1
-            value: false
-    to:
-    - set_variable:
-        name: edit_1
-        value: true
     to_if_alone:
+    # 英語: 'lk', 日本語: 'しい' {{{
     # 英語入力時
     - key_code: l
       conditions: *en
@@ -185,14 +178,20 @@ rules:
       conditions: *ja
     - key_code: i
       conditions: *ja
+    # }}}
+    to:
+    - set_variable:
+        name: edit_1
+        value: true
+        key_up_value: false
     parameters: *threshold_ms
-
+  # }}}
 
   # }}}
 
   # Edit Mode 2 {{{
 
-  # # Left: W + E
+  # # Left: W + E {{{
   # - type: basic
   #   from:
   #     simultaneous:
@@ -201,20 +200,17 @@ rules:
   #     modifiers:
   #       optional:
   #       - any
-  #     simultaneous_options:
-  #       to_after_key_up:
-  #       - set_variable:
-  #           name: edit_2
-  #           value: false
+  #   to_if_alone:
+  #   - key_code: escape
   #   to:
   #   - set_variable:
   #       name: edit_2
   #       value: true
-  #   to_if_alone:
-  #   - key_code: escape
+  #       key_up_value: false
   #   parameters: *threshold_ms
-  #
-  # # Right: I + O
+  # # }}}
+
+  # # Right: I + O {{{
   # - type: basic
   #   from:
   #     simultaneous:
@@ -223,20 +219,17 @@ rules:
   #     modifiers:
   #       optional:
   #       - any
-  #     simultaneous_options:
-  #       to_after_key_up:
-  #       - set_variable:
-  #           name: edit_2
-  #           value: false
+  #   to_if_alone:
+  #   - key_code: tab
   #   to:
   #   - set_variable:
   #       name: edit_2
   #       value: true
-  #   to_if_alone:
-  #   - key_code: tab
+  #       key_up_value: false
   #   parameters: *threshold_ms
+  # # }}}
 
-  # Left: W + E (W -> E)
+  # Left: W + E (W -> E) {{{
   - type: basic
     from:
       simultaneous:
@@ -247,15 +240,10 @@ rules:
         - any
       simultaneous_options:
         key_down_order: strict
-        to_after_key_up:
-        - set_variable:
-            name: edit_2
-            value: false
-    to:
-    - set_variable:
-        name: edit_2
-        value: true
     to_if_alone:
+    - key_code: vk_none
+      halt: true
+    # 英語: 'we', 日本語: 'には' {{{
     # 英語入力時
     - key_code: w
       conditions: *en
@@ -270,9 +258,35 @@ rules:
       conditions: *ja
     - key_code: a
       conditions: *ja
+    # }}}
+    to_if_held_down:
+    - set_variable:
+        name: edit_2
+        value: true
+        key_up_value: false
+      halt: true
+    to_delayed_action:
+      to_if_canceled:
+      # 英語: 'we', 日本語: 'には' {{{
+      # 英語入力時
+      - key_code: w
+        conditions: *en
+      - key_code: e
+        conditions: *en
+      # 日本語入力時
+      - key_code: "n"
+        conditions: *ja
+      - key_code: i
+        conditions: *ja
+      - key_code: h
+        conditions: *ja
+      - key_code: a
+        conditions: *ja
+      # }}}
     parameters: *threshold_ms
+  # }}}
 
-  # Left: W + E (E -> W)
+  # Left: W + E (E -> W) {{{
   - type: basic
     from:
       simultaneous:
@@ -281,16 +295,10 @@ rules:
       modifiers:
         optional:
         - any
-      simultaneous_options:
-        to_after_key_up:
-        - set_variable:
-            name: edit_2
-            value: false
-    to:
-    - set_variable:
-        name: edit_2
-        value: true
     to_if_alone:
+    - key_code: vk_none
+      halt: true
+    # 英語: 'ew', 日本語: 'はに' {{{
     # 英語入力時
     - key_code: e
       conditions: *en
@@ -305,9 +313,35 @@ rules:
       conditions: *ja
     - key_code: i
       conditions: *ja
+    # }}}
+    to_if_held_down:
+    - set_variable:
+        name: edit_2
+        value: true
+        key_up_value: false
+      halt: true
+    to_delayed_action:
+      to_if_canceled:
+      # 英語: 'ew', 日本語: 'はに' {{{
+      # 英語入力時
+      - key_code: e
+        conditions: *en
+      - key_code: w
+        conditions: *en
+      # 日本語入力時
+      - key_code: h
+        conditions: *ja
+      - key_code: a
+        conditions: *ja
+      - key_code: "n"
+        conditions: *ja
+      - key_code: i
+        conditions: *ja
+      # }}}
     parameters: *threshold_ms
+  # }}}
 
-  # Right: I + O (I -> O)
+  # Right: I + O (I -> O) {{{
   - type: basic
     from:
       simultaneous:
@@ -318,15 +352,10 @@ rules:
         - any
       simultaneous_options:
         key_down_order: strict
-        to_after_key_up:
-        - set_variable:
-            name: edit_2
-            value: false
-    to:
-    - set_variable:
-        name: edit_2
-        value: true
     to_if_alone:
+    - key_code: vk_none
+      halt: true
+    # 英語: 'io', 日本語: 'こが' {{{
     # 英語入力時
     - key_code: i
       conditions: *en
@@ -341,9 +370,35 @@ rules:
       conditions: *ja
     - key_code: a
       conditions: *ja
+    # }}}
+    to_if_held_down:
+    - set_variable:
+        name: edit_2
+        value: true
+        key_up_value: false
+      halt: true
+    to_delayed_action:
+      to_if_canceled:
+      # 英語: 'io', 日本語: 'こが' {{{
+      # 英語入力時
+      - key_code: i
+        conditions: *en
+      - key_code: o
+        conditions: *en
+      # 日本語入力時
+      - key_code: k
+        conditions: *ja
+      - key_code: o
+        conditions: *ja
+      - key_code: g
+        conditions: *ja
+      - key_code: a
+        conditions: *ja
+      # }}}
     parameters: *threshold_ms
+  # }}}
 
-  # Right: I + O (O -> I)
+  # Right: I + O (O -> I) {{{
   - type: basic
     from:
       simultaneous:
@@ -352,16 +407,10 @@ rules:
       modifiers:
         optional:
         - any
-      simultaneous_options:
-        to_after_key_up:
-        - set_variable:
-            name: edit_2
-            value: false
-    to:
-    - set_variable:
-        name: edit_2
-        value: true
     to_if_alone:
+    - key_code: vk_none
+      halt: true
+    # 英語: 'oi', 日本語: 'がこ' {{{
     # 英語入力時
     - key_code: o
       conditions: *en
@@ -376,11 +425,39 @@ rules:
       conditions: *ja
     - key_code: o
       conditions: *ja
+    # }}}
+    to_if_held_down:
+    - set_variable:
+        name: edit_2
+        value: true
+        key_up_value: false
+      halt: true
+    to_delayed_action:
+      to_if_canceled:
+      # 英語: 'oi', 日本語: 'がこ' {{{
+      # 英語入力時
+      - key_code: o
+        conditions: *en
+      - key_code: i
+        conditions: *en
+      # 日本語入力時
+      - key_code: g
+        conditions: *ja
+      - key_code: a
+        conditions: *ja
+      - key_code: k
+        conditions: *ja
+      - key_code: o
+        conditions: *ja
+      # }}}
     parameters: *threshold_ms
+  # }}}
 
   # }}}
 
-# Edit Mode 1 (Navigation) -----------------------
+# }}}
+
+# Edit Mode 1 (Navigation) {{{
 
   # Left Side Keys {{{
 
@@ -772,7 +849,9 @@ rules:
 
   # }}}
 
-# Edit Mode 2 (Window Control) -------------------
+# }}}
+
+# Edit Mode 2 (Window Control) {{{
 
   # Left Side Keys {{{
 
@@ -1163,3 +1242,5 @@ rules:
     conditions: *edit_2
 
   # }}}
+
+# }}}
