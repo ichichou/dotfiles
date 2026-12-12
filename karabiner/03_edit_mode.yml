@@ -24,14 +24,24 @@ aliases:
     - input_source_id: "^net\\.mtgto\\.inputmethod\\.macSKK\\.eisu$"
     - input_source_id: "^com\\.google\\.inputmethod\\.Japanese\\.FullWidthRoman$"
 
-- conditions: &edit_1
+- conditions: &edit_1_l
   - type: variable_if
-    name: edit_1
+    name: edit_1_l
     value: true
 
-- conditions: &edit_2
+- conditions: &edit_1_r
   - type: variable_if
-    name: edit_2
+    name: edit_1_r
+    value: true
+
+- conditions: &edit_2_l
+  - type: variable_if
+    name: edit_2_l
+    value: true
+
+- conditions: &edit_2_r
+  - type: variable_if
+    name: edit_2_r
     value: true
 
 - parameters: &threshold_ms
@@ -241,8 +251,6 @@ rules:
       simultaneous_options:
         key_down_order: strict
     to_if_alone:
-    - key_code: vk_none
-      halt: true
     # 英語: 'we', 日本語: 'には' {{{
     # 英語入力時
     - key_code: w
@@ -259,30 +267,11 @@ rules:
     - key_code: a
       conditions: *ja
     # }}}
-    to_if_held_down:
+    to:
     - set_variable:
-        name: edit_2
+        name: edit_2_r
         value: true
         key_up_value: false
-      halt: true
-    to_delayed_action:
-      to_if_canceled:
-      # 英語: 'we', 日本語: 'には' {{{
-      # 英語入力時
-      - key_code: w
-        conditions: *en
-      - key_code: e
-        conditions: *en
-      # 日本語入力時
-      - key_code: "n"
-        conditions: *ja
-      - key_code: i
-        conditions: *ja
-      - key_code: h
-        conditions: *ja
-      - key_code: a
-        conditions: *ja
-      # }}}
     parameters: *threshold_ms
   # }}}
 
@@ -296,8 +285,6 @@ rules:
         optional:
         - any
     to_if_alone:
-    - key_code: vk_none
-      halt: true
     # 英語: 'ew', 日本語: 'はに' {{{
     # 英語入力時
     - key_code: e
@@ -314,30 +301,11 @@ rules:
     - key_code: i
       conditions: *ja
     # }}}
-    to_if_held_down:
+    to:
     - set_variable:
-        name: edit_2
+        name: edit_2_r
         value: true
         key_up_value: false
-      halt: true
-    to_delayed_action:
-      to_if_canceled:
-      # 英語: 'ew', 日本語: 'はに' {{{
-      # 英語入力時
-      - key_code: e
-        conditions: *en
-      - key_code: w
-        conditions: *en
-      # 日本語入力時
-      - key_code: h
-        conditions: *ja
-      - key_code: a
-        conditions: *ja
-      - key_code: "n"
-        conditions: *ja
-      - key_code: i
-        conditions: *ja
-      # }}}
     parameters: *threshold_ms
   # }}}
 
@@ -353,8 +321,6 @@ rules:
       simultaneous_options:
         key_down_order: strict
     to_if_alone:
-    - key_code: vk_none
-      halt: true
     # 英語: 'io', 日本語: 'こが' {{{
     # 英語入力時
     - key_code: i
@@ -371,30 +337,11 @@ rules:
     - key_code: a
       conditions: *ja
     # }}}
-    to_if_held_down:
+    to:
     - set_variable:
-        name: edit_2
+        name: edit_2_l
         value: true
         key_up_value: false
-      halt: true
-    to_delayed_action:
-      to_if_canceled:
-      # 英語: 'io', 日本語: 'こが' {{{
-      # 英語入力時
-      - key_code: i
-        conditions: *en
-      - key_code: o
-        conditions: *en
-      # 日本語入力時
-      - key_code: k
-        conditions: *ja
-      - key_code: o
-        conditions: *ja
-      - key_code: g
-        conditions: *ja
-      - key_code: a
-        conditions: *ja
-      # }}}
     parameters: *threshold_ms
   # }}}
 
@@ -408,8 +355,6 @@ rules:
         optional:
         - any
     to_if_alone:
-    - key_code: vk_none
-      halt: true
     # 英語: 'oi', 日本語: 'がこ' {{{
     # 英語入力時
     - key_code: o
@@ -426,30 +371,11 @@ rules:
     - key_code: o
       conditions: *ja
     # }}}
-    to_if_held_down:
+    to:
     - set_variable:
-        name: edit_2
+        name: edit_2_l
         value: true
         key_up_value: false
-      halt: true
-    to_delayed_action:
-      to_if_canceled:
-      # 英語: 'oi', 日本語: 'がこ' {{{
-      # 英語入力時
-      - key_code: o
-        conditions: *en
-      - key_code: i
-        conditions: *en
-      # 日本語入力時
-      - key_code: g
-        conditions: *ja
-      - key_code: a
-        conditions: *ja
-      - key_code: k
-        conditions: *ja
-      - key_code: o
-        conditions: *ja
-      # }}}
     parameters: *threshold_ms
   # }}}
 
@@ -471,7 +397,7 @@ rules:
       - left_shift
       - left_command
       repeat: false
-    conditions: *edit_1
+    conditions: *edit_1_l
 
   # W -> (
   - type: basic
@@ -481,7 +407,7 @@ rules:
     - key_code: "9"
       modifiers:
       - left_shift
-    conditions: *edit_1
+    conditions: *edit_1_l
 
   # E -> )
   - type: basic
@@ -491,7 +417,7 @@ rules:
     - key_code: "0"
       modifiers:
       - left_shift
-    conditions: *edit_1
+    conditions: *edit_1_l
 
   # R -> Ctrl-Tab
   - type: basic
@@ -502,7 +428,7 @@ rules:
       modifiers:
       - left_control
       repeat: false
-    conditions: *edit_1
+    conditions: *edit_1_l
 
   # T -> Shift-Cmd-T
   - type: basic
@@ -514,7 +440,7 @@ rules:
       - left_shift
       - left_command
       repeat: false
-    conditions: *edit_1
+    conditions: *edit_1_l
 
   # A -> Shift-Cmd-A
   - type: basic
@@ -526,7 +452,7 @@ rules:
       - left_shift
       - left_command
       repeat: false
-    conditions: *edit_1
+    conditions: *edit_1_l
 
   # S -> [
   - type: basic
@@ -534,7 +460,7 @@ rules:
       key_code: s
     to:
     - key_code: open_bracket
-    conditions: *edit_1
+    conditions: *edit_1_l
 
   # D -> ]
   - type: basic
@@ -542,7 +468,7 @@ rules:
       key_code: d
     to:
     - key_code: close_bracket
-    conditions: *edit_1
+    conditions: *edit_1_l
 
   # F -> Cmd-Ctrl-V (Clipboard in Raycast)
   - type: basic
@@ -554,7 +480,7 @@ rules:
       - left_command
       - left_control
       repeat: false
-    conditions: *edit_1
+    conditions: *edit_1_l
 
   # G -> Cmd-Ctrl-S (Snippet in Raycast)
   - type: basic
@@ -566,7 +492,7 @@ rules:
       - left_command
       - left_control
       repeat: false
-    conditions: *edit_1
+    conditions: *edit_1_l
 
   # Z -> Shift-Cmd-Z
   - type: basic
@@ -578,7 +504,7 @@ rules:
       - left_shift
       - left_command
       repeat: false
-    conditions: *edit_1
+    conditions: *edit_1_l
 
   # X -> Cmd-X
   - type: basic
@@ -589,7 +515,7 @@ rules:
       modifiers:
       - left_command
       repeat: false
-    conditions: *edit_1
+    conditions: *edit_1_l
 
   # C -> Cmd-C
   - type: basic
@@ -600,7 +526,7 @@ rules:
       modifiers:
       - left_command
       repeat: false
-    conditions: *edit_1
+    conditions: *edit_1_l
 
   # V -> Shift-Cmd-V
   - type: basic
@@ -612,7 +538,7 @@ rules:
       - left_shift
       - left_command
       repeat: false
-    conditions: *edit_1
+    conditions: *edit_1_l
 
   # B -> Cmd-V
   - type: basic
@@ -623,7 +549,7 @@ rules:
       modifiers:
       - left_command
       repeat: false
-    conditions: *edit_1
+    conditions: *edit_1_l
 
   # }}}
 
@@ -638,7 +564,7 @@ rules:
       modifiers:
       - left_command
       repeat: false
-    conditions: *edit_1
+    conditions: *edit_1_l
 
   # U -> Ctrl-Tab
   - type: basic
@@ -649,7 +575,7 @@ rules:
       modifiers:
       - left_control
       repeat: false
-    conditions: *edit_1
+    conditions: *edit_1_l
 
   # I -> {
   - type: basic
@@ -659,7 +585,7 @@ rules:
     - key_code: open_bracket
       modifiers:
       - left_shift
-    conditions: *edit_1
+    conditions: *edit_1_l
 
   # O -> }
   - type: basic
@@ -669,7 +595,7 @@ rules:
     - key_code: close_bracket
       modifiers:
       - left_shift
-    conditions: *edit_1
+    conditions: *edit_1_l
 
   # P -> Cmd-]
   - type: basic
@@ -680,7 +606,7 @@ rules:
       modifiers:
       - left_command
       repeat: false
-    conditions: *edit_1
+    conditions: *edit_1_l
 
   # [ -> Shift-Ctrl-[
   - type: basic
@@ -692,19 +618,19 @@ rules:
       - left_shift
       - left_control
       repeat: false
-    conditions: *edit_1
+    conditions: *edit_1_l
 
   # ] -> Invalid
   - type: basic
     from:
       key_code: close_bracket
-    conditions: *edit_1
+    conditions: *edit_1_l
 
   # \ -> Invalid
   - type: basic
     from:
       key_code: backslash
-    conditions: *edit_1
+    conditions: *edit_1_l
 
   # H -> Left
   - type: basic
@@ -715,7 +641,7 @@ rules:
         - any
     to:
     - key_code: left_arrow
-    conditions: *edit_1
+    conditions: *edit_1_l
 
   # J -> Down
   - type: basic
@@ -726,7 +652,7 @@ rules:
         - any
     to:
     - key_code: down_arrow
-    conditions: *edit_1
+    conditions: *edit_1_l
 
   # K -> Up
   - type: basic
@@ -737,7 +663,7 @@ rules:
         - any
     to:
     - key_code: up_arrow
-    conditions: *edit_1
+    conditions: *edit_1_l
 
   # L -> Right
   - type: basic
@@ -748,7 +674,7 @@ rules:
         - any
     to:
     - key_code: right_arrow
-    conditions: *edit_1
+    conditions: *edit_1_l
 
   # ; -> Cmd-[
   - type: basic
@@ -759,7 +685,7 @@ rules:
       modifiers:
       - left_command
       repeat: false
-    conditions: *edit_1
+    conditions: *edit_1_l
 
   # ' -> Shift-Ctrl-]
   - type: basic
@@ -771,7 +697,7 @@ rules:
       - left_shift
       - left_control
       repeat: false
-    conditions: *edit_1
+    conditions: *edit_1_l
 
   # N -> Delete
   - type: basic
@@ -779,7 +705,7 @@ rules:
       key_code: "n"
     to:
     - key_code: delete_or_backspace
-    conditions: *edit_1
+    conditions: *edit_1_l
 
   # M -> Delete Forward
   - type: basic
@@ -787,7 +713,7 @@ rules:
       key_code: m
     to:
     - key_code: delete_forward
-    conditions: *edit_1
+    conditions: *edit_1_l
 
   # , -> Ctrl-A
   - type: basic
@@ -798,7 +724,7 @@ rules:
       modifiers:
       - left_control
       repeat: false
-    conditions: *edit_1
+    conditions: *edit_1_l
 
   # . -> Ctrl-E
   - type: basic
@@ -809,7 +735,7 @@ rules:
       modifiers:
       - left_control
       repeat: false
-    conditions: *edit_1
+    conditions: *edit_1_l
 
   # / -> LCmd-`
   - type: basic
@@ -819,7 +745,7 @@ rules:
     - key_code: grave_accent_and_tilde
       modifiers:
       - left_command
-    conditions: *edit_1
+    conditions: *edit_1_l
 
   # }}}
 
@@ -834,7 +760,7 @@ rules:
       modifiers:
       - fn
       repeat: false
-    conditions: *edit_1
+    conditions: *edit_1_r
 
   # 2 -> Fn-F2 (for Excel)
   - type: basic
@@ -845,7 +771,7 @@ rules:
       modifiers:
       - fn
       repeat: false
-    conditions: *edit_1
+    conditions: *edit_1_r
 
   # }}}
 
@@ -859,7 +785,7 @@ rules:
   - type: basic
     from:
       key_code: q
-    conditions: *edit_2
+    conditions: *edit_2_l
 
   # W -> Ctrl-Opt-U (Left Up Window)
   - type: basic
@@ -871,7 +797,7 @@ rules:
       - left_control
       - left_option
       repeat: false
-    conditions: *edit_2
+    conditions: *edit_2_l
 
   # E -> Ctrl-Opt-I (Right Up Window)
   - type: basic
@@ -883,7 +809,7 @@ rules:
       - left_control
       - left_option
       repeat: false
-    conditions: *edit_2
+    conditions: *edit_2_l
 
   # R -> Shift-Ctrl-Opt-C (Center Window)
   - type: basic
@@ -896,7 +822,7 @@ rules:
       - left_control
       - left_option
       repeat: false
-    conditions: *edit_2
+    conditions: *edit_2_l
 
   # T -> Ctrl-1
   - type: basic
@@ -907,7 +833,7 @@ rules:
       modifiers:
       - left_control
       repeat: false
-    conditions: *edit_2
+    conditions: *edit_2_l
 
   # A -> Ctrl-Opt-Left (Left Half Window)
   - type: basic
@@ -919,7 +845,7 @@ rules:
       - left_control
       - left_option
       repeat: false
-    conditions: *edit_2
+    conditions: *edit_2_l
 
   # S -> Ctrl-Opt-J (Left Down Window)
   - type: basic
@@ -931,7 +857,7 @@ rules:
       - left_control
       - left_option
       repeat: false
-    conditions: *edit_2
+    conditions: *edit_2_l
 
   # D -> Ctrl-Opt-J (Right Down Window)
   - type: basic
@@ -943,7 +869,7 @@ rules:
       - left_control
       - left_option
       repeat: false
-    conditions: *edit_2
+    conditions: *edit_2_l
 
   # F -> Ctrl-Opt-Right (Right Half Window)
   - type: basic
@@ -955,7 +881,7 @@ rules:
       - left_control
       - left_option
       repeat: false
-    conditions: *edit_2
+    conditions: *edit_2_l
 
   # G -> Ctrl-2
   - type: basic
@@ -966,7 +892,7 @@ rules:
       modifiers:
       - left_control
       repeat: false
-    conditions: *edit_2
+    conditions: *edit_2_l
 
   # Z -> Ctrl-Opt-Z (Left 1/4 Window)
   - type: basic
@@ -978,7 +904,7 @@ rules:
       - left_control
       - left_option
       repeat: false
-    conditions: *edit_2
+    conditions: *edit_2_l
 
   # X -> Ctrl-Opt-X (Left 3/4 Window)
   - type: basic
@@ -990,7 +916,7 @@ rules:
       - left_control
       - left_option
       repeat: false
-    conditions: *edit_2
+    conditions: *edit_2_l
 
   # C -> Ctrl-Opt-V (Right 3/4 Window)
   - type: basic
@@ -1002,7 +928,7 @@ rules:
       - left_control
       - left_option
       repeat: false
-    conditions: *edit_2
+    conditions: *edit_2_l
 
   # V -> Ctrl-Opt-B (Right 1/4 Window)
   - type: basic
@@ -1014,7 +940,7 @@ rules:
       - left_control
       - left_option
       repeat: false
-    conditions: *edit_2
+    conditions: *edit_2_l
 
   # B -> Ctrl-3
   - type: basic
@@ -1025,7 +951,7 @@ rules:
       modifiers:
       - left_control
       repeat: false
-    conditions: *edit_2
+    conditions: *edit_2_l
 
   # }}}
 
@@ -1040,7 +966,7 @@ rules:
       modifiers:
       - left_control
       repeat: false
-    conditions: *edit_2
+    conditions: *edit_2_r
 
   # U -> Shift-Ctrl-Opt-C (Center Window)
   - type: basic
@@ -1053,7 +979,7 @@ rules:
       - left_control
       - left_option
       repeat: false
-    conditions: *edit_2
+    conditions: *edit_2_r
 
   # I -> Opt-Up (for Google Sheets)
   - type: basic
@@ -1064,7 +990,7 @@ rules:
       modifiers:
       - left_option
       repeat: false
-    conditions: *edit_2
+    conditions: *edit_2_r
 
   # O -> Shift-Cmd-[ (Select Previous Tab)
   - type: basic
@@ -1076,31 +1002,31 @@ rules:
       - left_shift
       - left_command
       repeat: false
-    conditions: *edit_2
+    conditions: *edit_2_r
 
   # P -> Invalid
   - type: basic
     from:
       key_code: p
-    conditions: *edit_2
+    conditions: *edit_2_r
 
   # [ -> Invalid
   - type: basic
     from:
       key_code: open_bracket
-    conditions: *edit_2
+    conditions: *edit_2_r
 
   # ] -> Invalid
   - type: basic
     from:
       key_code: close_bracket
-    conditions: *edit_2
+    conditions: *edit_2_r
 
   # \ -> Invalid
   - type: basic
     from:
       key_code: backslash
-    conditions: *edit_2
+    conditions: *edit_2_r
 
   # H -> Ctrl-5
   - type: basic
@@ -1111,7 +1037,7 @@ rules:
       modifiers:
       - left_control
       repeat: false
-    conditions: *edit_2
+    conditions: *edit_2_r
 
   # J -> Ctrl-Opt-C (Center Window)
   - type: basic
@@ -1123,7 +1049,7 @@ rules:
       - left_control
       - left_option
       repeat: false
-    conditions: *edit_2
+    conditions: *edit_2_r
 
   # K -> Opt-Down (for Google Sheets)
   - type: basic
@@ -1134,7 +1060,7 @@ rules:
       modifiers:
       - left_option
       repeat: false
-    conditions: *edit_2
+    conditions: *edit_2_r
 
   # L -> Shift-Cmd-] (Select Next Tab)
   - type: basic
@@ -1146,13 +1072,13 @@ rules:
       - left_shift
       - left_command
       repeat: false
-    conditions: *edit_2
+    conditions: *edit_2_r
 
   # ; -> Invalid
   - type: basic
     from:
       key_code: semicolon
-    conditions: *edit_2
+    conditions: *edit_2_r
 
   # ' -> Shift-Ctrl-Opt-Return (Almost Maximize Window)
   - type: basic
@@ -1164,7 +1090,7 @@ rules:
       - left_shift
       - left_control
       - left_option
-    conditions: *edit_2
+    conditions: *edit_2_r
 
   # N -> Ctrl-6
   - type: basic
@@ -1175,7 +1101,7 @@ rules:
       modifiers:
       - left_control
       repeat: false
-    conditions: *edit_2
+    conditions: *edit_2_r
 
   # M -> Ctrl-Opt-Return (Maximize Window)
   - type: basic
@@ -1187,7 +1113,7 @@ rules:
       - left_control
       - left_option
       repeat: false
-    conditions: *edit_2
+    conditions: *edit_2_r
 
   # , -> Shift-Ctrl-Opt-Return (Almost Maximize Window)
   - type: basic
@@ -1199,19 +1125,19 @@ rules:
       - left_shift
       - left_control
       - left_option
-    conditions: *edit_2
+    conditions: *edit_2_r
 
   # . -> Invalid
   - type: basic
     from:
       key_code: period
-    conditions: *edit_2
+    conditions: *edit_2_r
 
   # / -> Invalid
   - type: basic
     from:
       key_code: slash
-    conditions: *edit_2
+    conditions: *edit_2_r
 
   # }}}
 
@@ -1227,7 +1153,7 @@ rules:
       - left_control
       - left_option
       repeat: false
-    conditions: *edit_2
+    conditions: *edit_2_r
 
   # Return -> Shift-Ctrl-Opt-Return (Almost Maximize Window)
   - type: basic
@@ -1239,7 +1165,7 @@ rules:
       - left_shift
       - left_control
       - left_option
-    conditions: *edit_2
+    conditions: *edit_2_r
 
   # }}}
 
