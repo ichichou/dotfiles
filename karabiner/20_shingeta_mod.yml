@@ -1,4 +1,7 @@
-title: "20. 新下駄配列（改）"
+title: "20. 新下駄配列"
+
+# 新下駄配列を40％キーボード対応のため改変したもの。
+# 日本語入力時の全角記号モードもここで定義（'、' キーがトリガーなため）
 
 aliases:
 
@@ -41,7 +44,7 @@ aliases:
     - input_source_id: "^net\\.mtgto\\.inputmethod\\.macSKK\\.ascii$"
     - input_source_id: "^net\\.mtgto\\.inputmethod\\.macSKK\\.eisu$"
   - type: variable_unless
-    name: symbol
+    name: zenkaku_symbol_ja
     value: true
   - type: frontmost_application_unless
     bundle_identifiers:
@@ -49,7 +52,7 @@ aliases:
 
 - conditions: &symbol
   - type: variable_if
-    name: symbol
+    name: zenkaku_symbol_ja
     value: true
   - type: frontmost_application_unless
     bundle_identifiers:
@@ -68,7 +71,7 @@ aliases:
 # }}}
 
 rules:
-- description: "20. 新下駄配列（改）"
+- description: "20. 新下駄配列"
   manipulators:
 
 # 中指シフト・右 {{{
@@ -2094,7 +2097,7 @@ rules:
     conditions: *base
 
   # # r -> 、
-  # # Symbol Mode で定義
+  # # Zenkaku Symbol Mode で定義
   # - type: basic
   #   from:
   #     key_code: r
@@ -2401,13 +2404,13 @@ rules:
 
 # }}}
 
-# Symbol Mode {{{
+# Zenkaku Symbol Mode {{{
 
-  # Symbol Mode Key {{{
+  # Zenkaku Symbol Mode Key {{{
 
-  # Symbol mode key をロールオーバーに対応させると
-  # symbol mode がオンになるまでに待ち時間が生じる
-  # ロールオーバーと素早い記号入力はトレードオフである
+  # 全角記号モードキーをロールオーバーに対応させると、
+  # 全角記号モードがオンになるまでに待ち時間が生じる。
+  # ロールオーバーと素早い記号入力はトレードオフである。
 
   # r -> 、
   - type: basic
@@ -2418,7 +2421,7 @@ rules:
     - key_code: comma
     to:
     - set_variable:
-        name: symbol
+        name: zenkaku_symbol_ja
         value: true
         key_up_value: false
     conditions: *base
@@ -2433,7 +2436,7 @@ rules:
   #     halt: true
   #   to_if_held_down:
   #   - set_variable:
-  #       name: symbol
+  #       name: zenkaku_symbol_ja
   #       value: true
   #       key_up_value: false
   #     halt: true
@@ -2447,7 +2450,9 @@ rules:
 
   # Mapping {{{
 
-  # 入力される記号はIMEの仮名テーブルで定義する
+  # 最終的に入力される記号はIMEの仮名テーブルで定義する。
+  # ここでは右手側のキー、例えば 'k' が '\k' と入力されるように定義する。
+  # その上で、仮名テーブルでは '\k' が '…' に対応するよう定義する。
 
   # y
   - type: basic
@@ -2549,7 +2554,7 @@ rules:
       repeat: false
     conditions: *symbol
 
-  # :
+  # : (shift + ;)
   - type: basic
     from:
       key_code: semicolon
@@ -2571,7 +2576,7 @@ rules:
       repeat: false
     conditions: *symbol
 
-  # "
+  # " (shift + ')
   - type: basic
     from:
       key_code: quote
@@ -2613,17 +2618,7 @@ rules:
       repeat: false
     conditions: *symbol
 
-  # .
-  - type: basic
-    from:
-      key_code: period
-    to:
-    - key_code: backslash
-    - key_code: period
-      repeat: false
-    conditions: *symbol
-
-  # <
+  # < (shift + ,)
   - type: basic
     from:
       key_code: comma
@@ -2635,7 +2630,17 @@ rules:
       repeat: false
     conditions: *symbol
 
-  # >
+  # .
+  - type: basic
+    from:
+      key_code: period
+    to:
+    - key_code: backslash
+    - key_code: period
+      repeat: false
+    conditions: *symbol
+
+  # > (shift + .)
   - type: basic
     from:
       key_code: period
@@ -2657,7 +2662,7 @@ rules:
       repeat: false
     conditions: *symbol
 
-  # ?
+  # ? (shift + /)
   - type: basic
     from:
       key_code: slash
@@ -2679,17 +2684,7 @@ rules:
       repeat: false
     conditions: *symbol
 
-  # ]
-  - type: basic
-    from:
-      key_code: close_bracket
-    to:
-    - key_code: backslash
-    - key_code: close_bracket
-      repeat: false
-    conditions: *symbol
-
-  # {
+  # { (shift + '[')
   - type: basic
     from:
       key_code: open_bracket
@@ -2701,7 +2696,17 @@ rules:
       repeat: false
     conditions: *symbol
 
-  # }
+  # ]
+  - type: basic
+    from:
+      key_code: close_bracket
+    to:
+    - key_code: backslash
+    - key_code: close_bracket
+      repeat: false
+    conditions: *symbol
+
+  # } (shift + ']')
   - type: basic
     from:
       key_code: close_bracket
