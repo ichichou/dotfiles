@@ -101,7 +101,8 @@ rules:
 
 # 10-3. Zenkaku Symbol Mode (en) {{{
 
-# 日本語入力時は新下駄配列で定義
+# 英語入力時の全角記号モード定義。
+# 日本語入力時は新下駄配列で定義する。
 
 - description: "10-3. Mod-Tap: Zenkaku Symbol Mode (en)"
   manipulators:
@@ -129,6 +130,7 @@ rules:
         name: zenkaku_symbol_en
         value: true
         key_up_value: false
+      halt: true
     to_delayed_action:
       to_if_canceled:
       - key_code: r
@@ -152,6 +154,7 @@ rules:
         name: zenkaku_symbol_en
         value: true
         key_up_value: false
+      halt: true
     to_delayed_action:
       to_if_canceled:
       - key_code: r
