@@ -32,11 +32,6 @@ aliases:
     bundle_identifiers:
     - "^com\\.apple\\.loginwindow$"
 
-- parameters: &mod_tap_threshold_ms
-    basic.to_if_alone_timeout_milliseconds: 150
-    basic.to_if_held_down_threshold_milliseconds: 150
-    # basic.to_delayed_action_delay_milliseconds: 150
-
 # }}}
 
 # RULES
@@ -98,7 +93,9 @@ rules:
       to_if_canceled:
       - key_code: quote
     conditions: *en
-    parameters: *mod_tap_threshold_ms
+    parameters:
+      basic.to_if_alone_timeout_milliseconds: 150
+      basic.to_if_held_down_threshold_milliseconds: 150
 
 # }}}
 
@@ -137,7 +134,10 @@ rules:
         modifiers:
         - left_shift
     conditions: *en
-    parameters: *mod_tap_threshold_ms
+    parameters:
+      basic.to_if_alone_timeout_milliseconds: 150
+      basic.to_if_held_down_threshold_milliseconds: 150
+      basic.to_delayed_action_delay_milliseconds: 150
 
   # Shift なしの場合
   - type: basic
@@ -158,7 +158,10 @@ rules:
       to_if_canceled:
       - key_code: r
     conditions: *en
-    parameters: *mod_tap_threshold_ms
+    parameters:
+      basic.to_if_alone_timeout_milliseconds: 150
+      basic.to_if_held_down_threshold_milliseconds: 150
+      basic.to_delayed_action_delay_milliseconds: 150
 
   # }}}
 
@@ -266,7 +269,7 @@ rules:
       repeat: false
     conditions: *symbol
 
-  # :
+  # : (shift + ;)
   - type: basic
     from:
       key_code: semicolon
@@ -291,7 +294,7 @@ rules:
       repeat: false
     conditions: *symbol
 
-  # "
+  # " (shift + ')
   - type: basic
     from:
       key_code: quote
@@ -336,17 +339,7 @@ rules:
       repeat: false
     conditions: *symbol
 
-  # .
-  - type: basic
-    from:
-      key_code: period
-    to:
-    - key_code: backslash
-    - key_code: period
-      repeat: false
-    conditions: *symbol
-
-  # <
+  # < (shift + ,)
   - type: basic
     from:
       key_code: comma
@@ -361,7 +354,17 @@ rules:
       repeat: false
     conditions: *symbol
 
-  # >
+  # .
+  - type: basic
+    from:
+      key_code: period
+    to:
+    - key_code: backslash
+    - key_code: period
+      repeat: false
+    conditions: *symbol
+
+  # > (shift + .)
   - type: basic
     from:
       key_code: period
@@ -386,7 +389,7 @@ rules:
       repeat: false
     conditions: *symbol
 
-  # ?
+  # ? (shift + /)
   - type: basic
     from:
       key_code: slash
@@ -411,17 +414,7 @@ rules:
       repeat: false
     conditions: *symbol
 
-  # ]
-  - type: basic
-    from:
-      key_code: close_bracket
-    to:
-    - key_code: backslash
-    - key_code: close_bracket
-      repeat: false
-    conditions: *symbol
-
-  # {
+  # { (shift + '[')
   - type: basic
     from:
       key_code: open_bracket
@@ -436,7 +429,17 @@ rules:
       repeat: false
     conditions: *symbol
 
-  # }
+  # ]
+  - type: basic
+    from:
+      key_code: close_bracket
+    to:
+    - key_code: backslash
+    - key_code: close_bracket
+      repeat: false
+    conditions: *symbol
+
+  # } (shift + ']')
   - type: basic
     from:
       key_code: close_bracket
@@ -505,6 +508,21 @@ rules:
       repeat: false
     conditions: *symbol
 
+  # a
+  # r -> a が誤爆して 'ら' になることの防止のため。
+  - type: basic
+    from:
+      key_code: a
+    to:
+    - set_variable:
+        name: symbol
+        value: false
+    - key_code: japanese_eisuu
+    - key_code: r
+    - key_code: a
+      repeat: false
+    conditions: *symbol
+
   # }}}
 
 # }}}
@@ -537,7 +555,10 @@ rules:
       to_if_canceled:
       - key_code: q
     conditions: *en
-    parameters: *mod_tap_threshold_ms
+    parameters:
+      basic.to_if_alone_timeout_milliseconds: 150
+      basic.to_if_held_down_threshold_milliseconds: 150
+      basic.to_delayed_action_delay_milliseconds: 150
   # }}}
 
   # A -> A/LCtrl {{{
@@ -557,7 +578,10 @@ rules:
       to_if_canceled:
       - key_code: a
     conditions: *en
-    parameters: *mod_tap_threshold_ms
+    parameters:
+      basic.to_if_alone_timeout_milliseconds: 150
+      basic.to_if_held_down_threshold_milliseconds: 150
+      basic.to_delayed_action_delay_milliseconds: 150
   # }}}
 
   # Z -> Z/LShift {{{
@@ -577,7 +601,10 @@ rules:
       to_if_canceled:
       - key_code: z
     conditions: *en
-    parameters: *mod_tap_threshold_ms
+    parameters:
+      basic.to_if_alone_timeout_milliseconds: 150
+      basic.to_if_held_down_threshold_milliseconds: 150
+      basic.to_delayed_action_delay_milliseconds: 150
   # }}}
 
 # }}}
@@ -606,6 +633,9 @@ rules:
       to_if_canceled:
       - key_code: z
     conditions: *en
-    parameters: *mod_tap_threshold_ms
+    parameters:
+      basic.to_if_alone_timeout_milliseconds: 150
+      basic.to_if_held_down_threshold_milliseconds: 150
+      basic.to_delayed_action_delay_milliseconds: 150
 
 # }}}
