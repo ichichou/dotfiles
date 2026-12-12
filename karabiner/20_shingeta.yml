@@ -64,7 +64,7 @@ aliases:
     basic.simultaneous_threshold_milliseconds: 60
 
 - parameters: &mod_tap_threshold_ms
-    basic.to_if_alone_threshocld_millisecocnds: 150
+    basic.to_if_alone_threshold_millisecocnds: 150
     basic.to_if_held_down_threshold_milliseconds: 150
     basic.to_delayed_action_delay_milliseconds: 150
 
