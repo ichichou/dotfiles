@@ -26,7 +26,7 @@ aliases:
 
 - conditions: &symbol
   - type: variable_if
-    name: zenkaku_symbol
+    name: zenkaku_symbol_en
     value: true
   - type: frontmost_application_unless
     bundle_identifiers:
@@ -126,7 +126,7 @@ rules:
       halt: true
     to_if_held_down:
     - set_variable:
-        name: zenkaku_symbol
+        name: zenkaku_symbol_en
         value: true
         key_up_value: false
     to_delayed_action:
@@ -149,7 +149,7 @@ rules:
       halt: true
     to_if_held_down:
     - set_variable:
-        name: zenkaku_symbol
+        name: zenkaku_symbol_en
         value: true
         key_up_value: false
     to_delayed_action:
