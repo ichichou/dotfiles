@@ -26,7 +26,7 @@ aliases:
 
 - conditions: &symbol
   - type: variable_if
-    name: symbol
+    name: zenkaku_symbol
     value: true
   - type: frontmost_application_unless
     bundle_identifiers:
@@ -99,14 +99,18 @@ rules:
 
 # }}}
 
-# 10-3. Symbol Mode (en) {{{
+# 10-3. Zenkaku Symbol Mode (en) {{{
 
 # 日本語入力時は新下駄配列で定義
 
-- description: "10-3. Mod-Tap: Symbol Mode (en)"
+- description: "10-3. Mod-Tap: Zenkaku Symbol Mode (en)"
   manipulators:
 
-  # Symbol Mode Key {{{
+  # Zenkaku Symbol Mode Key のほうで日本語入力／英語入力を切り替えると、
+  # マッピング外のキーを押したときに日本語入力を誤爆する可能性があるため、
+  # マッピング対象の各キーのほうで日本語入力／英語入力を切り替える。
+
+  # Zenkaku Symbol Mode Key {{{
 
   # Shift ありの場合
   - type: basic
@@ -121,13 +125,10 @@ rules:
       - left_shift
       halt: true
     to_if_held_down:
-    - key_code: japanese_kana
     - set_variable:
-        name: symbol
+        name: zenkaku_symbol
         value: true
         key_up_value: false
-    to_after_key_up:
-    - key_code: japanese_eisuu
     to_delayed_action:
       to_if_canceled:
       - key_code: r
@@ -147,13 +148,10 @@ rules:
     - key_code: r
       halt: true
     to_if_held_down:
-    - key_code: japanese_kana
     - set_variable:
-        name: symbol
+        name: zenkaku_symbol
         value: true
         key_up_value: false
-    to_after_key_up:
-    - key_code: japanese_eisuu
     to_delayed_action:
       to_if_canceled:
       - key_code: r
@@ -167,15 +165,19 @@ rules:
 
   # Mappings {{{
 
-  # 入力される記号はIMEの仮名テーブルで定義する
+  # 最終的に入力される記号はIMEの仮名テーブルで定義する。
+  # ここでは右手側のキー、例えば 'k' が '\k' と入力されるように定義する。
+  # その上で、仮名テーブルでは '\k' が '…' に対応するよう定義する。
 
   # y
   - type: basic
     from:
       key_code: "y"
     to:
+    - key_code: japanese_kana
     - key_code: backslash
     - key_code: "y"
+    - key_code: japanese_eisuu
       repeat: false
     conditions: *symbol
 
@@ -184,8 +186,10 @@ rules:
     from:
       key_code: u
     to:
+    - key_code: japanese_kana
     - key_code: backslash
     - key_code: u
+    - key_code: japanese_eisuu
       repeat: false
     conditions: *symbol
 
@@ -194,8 +198,10 @@ rules:
     from:
       key_code: i
     to:
+    - key_code: japanese_kana
     - key_code: backslash
     - key_code: i
+    - key_code: japanese_eisuu
       repeat: false
     conditions: *symbol
 
@@ -204,8 +210,10 @@ rules:
     from:
       key_code: o
     to:
+    - key_code: japanese_kana
     - key_code: backslash
     - key_code: o
+    - key_code: japanese_eisuu
       repeat: false
     conditions: *symbol
 
@@ -214,8 +222,10 @@ rules:
     from:
       key_code: p
     to:
+    - key_code: japanese_kana
     - key_code: backslash
     - key_code: p
+    - key_code: japanese_eisuu
       repeat: false
     conditions: *symbol
 
@@ -224,8 +234,10 @@ rules:
     from:
       key_code: h
     to:
+    - key_code: japanese_kana
     - key_code: backslash
     - key_code: h
+    - key_code: japanese_eisuu
       repeat: false
     conditions: *symbol
 
@@ -234,8 +246,10 @@ rules:
     from:
       key_code: j
     to:
+    - key_code: japanese_kana
     - key_code: backslash
     - key_code: j
+    - key_code: japanese_eisuu
       repeat: false
     conditions: *symbol
 
@@ -244,8 +258,10 @@ rules:
     from:
       key_code: k
     to:
+    - key_code: japanese_kana
     - key_code: backslash
     - key_code: k
+    - key_code: japanese_eisuu
       repeat: false
     conditions: *symbol
 
@@ -254,8 +270,10 @@ rules:
     from:
       key_code: l
     to:
+    - key_code: japanese_kana
     - key_code: backslash
     - key_code: l
+    - key_code: japanese_eisuu
       repeat: false
     conditions: *symbol
 
@@ -264,8 +282,10 @@ rules:
     from:
       key_code: semicolon
     to:
+    - key_code: japanese_kana
     - key_code: backslash
     - key_code: semicolon
+    - key_code: japanese_eisuu
       repeat: false
     conditions: *symbol
 
@@ -277,10 +297,12 @@ rules:
         mandatory:
         - shift
     to:
+    - key_code: japanese_kana
     - key_code: backslash
     - key_code: semicolon
       modifiers:
       - left_shift
+    - key_code: japanese_eisuu
       repeat: false
     conditions: *symbol
 
@@ -289,8 +311,10 @@ rules:
     from:
       key_code: quote
     to:
+    - key_code: japanese_kana
     - key_code: backslash
     - key_code: quote
+    - key_code: japanese_eisuu
       repeat: false
     conditions: *symbol
 
@@ -302,10 +326,12 @@ rules:
         mandatory:
         - shift
     to:
+    - key_code: japanese_kana
     - key_code: backslash
     - key_code: quote
       modifiers:
       - left_shift
+    - key_code: japanese_eisuu
       repeat: false
     conditions: *symbol
 
@@ -314,8 +340,10 @@ rules:
     from:
       key_code: "n"
     to:
+    - key_code: japanese_kana
     - key_code: backslash
     - key_code: "n"
+    - key_code: japanese_eisuu
       repeat: false
     conditions: *symbol
 
@@ -324,8 +352,10 @@ rules:
     from:
       key_code: m
     to:
+    - key_code: japanese_kana
     - key_code: backslash
     - key_code: m
+    - key_code: japanese_eisuu
       repeat: false
     conditions: *symbol
 
@@ -334,8 +364,10 @@ rules:
     from:
       key_code: comma
     to:
+    - key_code: japanese_kana
     - key_code: backslash
     - key_code: comma
+    - key_code: japanese_eisuu
       repeat: false
     conditions: *symbol
 
@@ -347,10 +379,12 @@ rules:
         mandatory:
         - shift
     to:
+    - key_code: japanese_kana
     - key_code: backslash
     - key_code: comma
       modifiers:
       - left_shift
+    - key_code: japanese_eisuu
       repeat: false
     conditions: *symbol
 
@@ -359,8 +393,10 @@ rules:
     from:
       key_code: period
     to:
+    - key_code: japanese_kana
     - key_code: backslash
     - key_code: period
+    - key_code: japanese_eisuu
       repeat: false
     conditions: *symbol
 
@@ -372,10 +408,12 @@ rules:
         mandatory:
         - shift
     to:
+    - key_code: japanese_kana
     - key_code: backslash
     - key_code: period
       modifiers:
       - left_shift
+    - key_code: japanese_eisuu
       repeat: false
     conditions: *symbol
 
@@ -384,8 +422,10 @@ rules:
     from:
       key_code: slash
     to:
+    - key_code: japanese_kana
     - key_code: backslash
     - key_code: slash
+    - key_code: japanese_eisuu
       repeat: false
     conditions: *symbol
 
@@ -397,10 +437,12 @@ rules:
         mandatory:
         - shift
     to:
+    - key_code: japanese_kana
     - key_code: backslash
     - key_code: slash
       modifiers:
       - left_shift
+    - key_code: japanese_eisuu
       repeat: false
     conditions: *symbol
 
@@ -409,8 +451,10 @@ rules:
     from:
       key_code: open_bracket
     to:
+    - key_code: japanese_kana
     - key_code: backslash
     - key_code: open_bracket
+    - key_code: japanese_eisuu
       repeat: false
     conditions: *symbol
 
@@ -422,10 +466,12 @@ rules:
         mandatory:
         - shift
     to:
+    - key_code: japanese_kana
     - key_code: backslash
     - key_code: open_bracket
       modifiers:
       - left_shift
+    - key_code: japanese_eisuu
       repeat: false
     conditions: *symbol
 
@@ -434,8 +480,10 @@ rules:
     from:
       key_code: close_bracket
     to:
+    - key_code: japanese_kana
     - key_code: backslash
     - key_code: close_bracket
+    - key_code: japanese_eisuu
       repeat: false
     conditions: *symbol
 
@@ -447,10 +495,12 @@ rules:
         mandatory:
         - shift
     to:
+    - key_code: japanese_kana
     - key_code: backslash
     - key_code: close_bracket
       modifiers:
       - left_shift
+    - key_code: japanese_eisuu
       repeat: false
     conditions: *symbol
 
@@ -462,10 +512,12 @@ rules:
         mandatory:
         - shift
     to:
+    - key_code: japanese_kana
     - key_code: backslash
     - key_code: "9"
       modifiers:
       - left_shift
+    - key_code: japanese_eisuu
       repeat: false
     conditions: *symbol
 
@@ -477,10 +529,12 @@ rules:
         mandatory:
         - shift
     to:
+    - key_code: japanese_kana
     - key_code: backslash
     - key_code: "0"
       modifiers:
       - left_shift
+    - key_code: japanese_eisuu
       repeat: false
     conditions: *symbol
 
@@ -489,10 +543,12 @@ rules:
     from:
       key_code: "9"
     to:
+    - key_code: japanese_kana
     - key_code: backslash
     - key_code: "9"
       modifiers:
       - left_shift
+    - key_code: japanese_eisuu
       repeat: false
     conditions: *symbol
 
@@ -501,23 +557,24 @@ rules:
     from:
       key_code: "0"
     to:
+    - key_code: japanese_kana
     - key_code: backslash
     - key_code: "0"
       modifiers:
       - left_shift
+    - key_code: japanese_eisuu
       repeat: false
     conditions: *symbol
 
   # a
-  # r -> a が誤爆して 'ら' になることの防止のため。
+  # r -> a の入力が遅れたときに、Zenkaku Symbol Mode に入り、
+  # 'r' が落ちて 'a' のみが入力されるケースへの対策。
+  # ただし、ごく僅かな特定のタイミングでは to_if_held_down と
+  # to_delayed_action が両方かかって 'rar' と誤爆する可能性が依然あることに注意。
   - type: basic
     from:
       key_code: a
     to:
-    - set_variable:
-        name: symbol
-        value: false
-    - key_code: japanese_eisuu
     - key_code: r
     - key_code: a
       repeat: false
