@@ -214,30 +214,30 @@ rules:
   #   - key_code: escape
   #   to:
   #   - set_variable:
-  #       name: edit_2
+  #       name: edit_2_r
   #       value: true
   #       key_up_value: false
   #   parameters: *threshold_ms
   # # }}}
 
-  # # Right: I + O {{{
-  # - type: basic
-  #   from:
-  #     simultaneous:
-  #     - key_code: i
-  #     - key_code: o
-  #     modifiers:
-  #       optional:
-  #       - any
-  #   to_if_alone:
-  #   - key_code: tab
-  #   to:
-  #   - set_variable:
-  #       name: edit_2
-  #       value: true
-  #       key_up_value: false
-  #   parameters: *threshold_ms
-  # # }}}
+  # Right: I + O {{{
+  - type: basic
+    from:
+      simultaneous:
+      - key_code: i
+      - key_code: o
+      modifiers:
+        optional:
+        - any
+    to_if_alone:
+    - key_code: tab
+    to:
+    - set_variable:
+        name: edit_2_l
+        value: true
+        key_up_value: false
+    parameters: *threshold_ms
+  # }}}
 
   # Left: W + E (W -> E) {{{
   - type: basic
@@ -309,75 +309,75 @@ rules:
     parameters: *threshold_ms
   # }}}
 
-  # Right: I + O (I -> O) {{{
-  - type: basic
-    from:
-      simultaneous:
-      - key_code: i
-      - key_code: o
-      modifiers:
-        optional:
-        - any
-      simultaneous_options:
-        key_down_order: strict
-    to_if_alone:
-    # 英語: 'io', 日本語: 'こが' {{{
-    # 英語入力時
-    - key_code: i
-      conditions: *en
-    - key_code: o
-      conditions: *en
-    # 日本語入力時
-    - key_code: k
-      conditions: *ja
-    - key_code: o
-      conditions: *ja
-    - key_code: g
-      conditions: *ja
-    - key_code: a
-      conditions: *ja
-    # }}}
-    to:
-    - set_variable:
-        name: edit_2_l
-        value: true
-        key_up_value: false
-    parameters: *threshold_ms
-  # }}}
+  # # Right: I + O (I -> O) {{{
+  # - type: basic
+  #   from:
+  #     simultaneous:
+  #     - key_code: i
+  #     - key_code: o
+  #     modifiers:
+  #       optional:
+  #       - any
+  #     simultaneous_options:
+  #       key_down_order: strict
+  #   to_if_alone:
+  #   # 英語: 'io', 日本語: 'こが' {{{
+  #   # 英語入力時
+  #   - key_code: i
+  #     conditions: *en
+  #   - key_code: o
+  #     conditions: *en
+  #   # 日本語入力時
+  #   - key_code: k
+  #     conditions: *ja
+  #   - key_code: o
+  #     conditions: *ja
+  #   - key_code: g
+  #     conditions: *ja
+  #   - key_code: a
+  #     conditions: *ja
+  #   # }}}
+  #   to:
+  #   - set_variable:
+  #       name: edit_2_l
+  #       value: true
+  #       key_up_value: false
+  #   parameters: *threshold_ms
+  # # }}}
 
-  # Right: I + O (O -> I) {{{
-  - type: basic
-    from:
-      simultaneous:
-      - key_code: i
-      - key_code: o
-      modifiers:
-        optional:
-        - any
-    to_if_alone:
-    # 英語: 'oi', 日本語: 'がこ' {{{
-    # 英語入力時
-    - key_code: o
-      conditions: *en
-    - key_code: i
-      conditions: *en
-    # 日本語入力時
-    - key_code: g
-      conditions: *ja
-    - key_code: a
-      conditions: *ja
-    - key_code: k
-      conditions: *ja
-    - key_code: o
-      conditions: *ja
-    # }}}
-    to:
-    - set_variable:
-        name: edit_2_l
-        value: true
-        key_up_value: false
-    parameters: *threshold_ms
-  # }}}
+  # # Right: I + O (O -> I) {{{
+  # - type: basic
+  #   from:
+  #     simultaneous:
+  #     - key_code: i
+  #     - key_code: o
+  #     modifiers:
+  #       optional:
+  #       - any
+  #   to_if_alone:
+  #   # 英語: 'oi', 日本語: 'がこ' {{{
+  #   # 英語入力時
+  #   - key_code: o
+  #     conditions: *en
+  #   - key_code: i
+  #     conditions: *en
+  #   # 日本語入力時
+  #   - key_code: g
+  #     conditions: *ja
+  #   - key_code: a
+  #     conditions: *ja
+  #   - key_code: k
+  #     conditions: *ja
+  #   - key_code: o
+  #     conditions: *ja
+  #   # }}}
+  #   to:
+  #   - set_variable:
+  #       name: edit_2_l
+  #       value: true
+  #       key_up_value: false
+  #   parameters: *threshold_ms
+  # # }}}
 
   # }}}
 
