@@ -562,22 +562,23 @@ rules:
       bundle_identifiers:
       - "com.anthropic.claudefordesktop"
 
-  # [Claude] LCmd-S -> Cmd-B
-  # サイドバーの表示／非表示
-  - type: basic
-    from:
-      key_code: s
-      modifiers:
-        mandatory:
-        - left_command
-    to:
-    - key_code: b
-      modifiers:
-      - left_command
-    conditions:
-    - type: frontmost_application_if
-      bundle_identifiers:
-      - "com.anthropic.claudefordesktop"
+  # # [Claude] LCmd-S -> Cmd-B
+  # # サイドバーの表示／非表示
+  # # Claude アプリのショートカット設定で対応する
+  # - type: basic
+  #   from:
+  #     key_code: s
+  #     modifiers:
+  #       mandatory:
+  #       - left_command
+  #   to:
+  #   - key_code: b
+  #     modifiers:
+  #     - left_command
+  #   conditions:
+  #   - type: frontmost_application_if
+  #     bundle_identifiers:
+  #     - "com.anthropic.claudefordesktop"
 
   # [Claude] LShift-LCmd-M -> Opt-Cmd-M
   # コメント
