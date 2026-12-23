@@ -91,7 +91,7 @@ rules:
     # }}}
     to:
     - set_variable:
-        name: edit_1
+        name: edit_1_r
         value: true
         key_up_value: false
     parameters: *threshold_ms
@@ -125,7 +125,7 @@ rules:
     # }}}
     to:
     - set_variable:
-        name: edit_1
+        name: edit_1_r
         value: true
         key_up_value: false
     parameters: *threshold_ms
@@ -159,7 +159,7 @@ rules:
     # }}}
     to:
     - set_variable:
-        name: edit_1
+        name: edit_1_l
         value: true
         key_up_value: false
     parameters: *threshold_ms
@@ -191,7 +191,7 @@ rules:
     # }}}
     to:
     - set_variable:
-        name: edit_1
+        name: edit_1_r
         value: true
         key_up_value: false
     parameters: *threshold_ms
@@ -564,7 +564,7 @@ rules:
       modifiers:
       - left_command
       repeat: false
-    conditions: *edit_1_l
+    conditions: *edit_1_r
 
   # U -> Ctrl-Tab
   - type: basic
@@ -575,7 +575,7 @@ rules:
       modifiers:
       - left_control
       repeat: false
-    conditions: *edit_1_l
+    conditions: *edit_1_r
 
   # I -> {
   - type: basic
@@ -585,7 +585,7 @@ rules:
     - key_code: open_bracket
       modifiers:
       - left_shift
-    conditions: *edit_1_l
+    conditions: *edit_1_r
 
   # O -> }
   - type: basic
@@ -595,7 +595,7 @@ rules:
     - key_code: close_bracket
       modifiers:
       - left_shift
-    conditions: *edit_1_l
+    conditions: *edit_1_r
 
   # P -> Cmd-]
   - type: basic
@@ -606,7 +606,7 @@ rules:
       modifiers:
       - left_command
       repeat: false
-    conditions: *edit_1_l
+    conditions: *edit_1_r
 
   # [ -> Shift-Ctrl-[
   - type: basic
@@ -618,19 +618,19 @@ rules:
       - left_shift
       - left_control
       repeat: false
-    conditions: *edit_1_l
+    conditions: *edit_1_r
 
   # ] -> Invalid
   - type: basic
     from:
       key_code: close_bracket
-    conditions: *edit_1_l
+    conditions: *edit_1_r
 
   # \ -> Invalid
   - type: basic
     from:
       key_code: backslash
-    conditions: *edit_1_l
+    conditions: *edit_1_r
 
   # H -> Left
   - type: basic
@@ -641,7 +641,7 @@ rules:
         - any
     to:
     - key_code: left_arrow
-    conditions: *edit_1_l
+    conditions: *edit_1_r
 
   # J -> Down
   - type: basic
@@ -652,7 +652,7 @@ rules:
         - any
     to:
     - key_code: down_arrow
-    conditions: *edit_1_l
+    conditions: *edit_1_r
 
   # K -> Up
   - type: basic
@@ -663,7 +663,7 @@ rules:
         - any
     to:
     - key_code: up_arrow
-    conditions: *edit_1_l
+    conditions: *edit_1_r
 
   # L -> Right
   - type: basic
@@ -674,7 +674,7 @@ rules:
         - any
     to:
     - key_code: right_arrow
-    conditions: *edit_1_l
+    conditions: *edit_1_r
 
   # ; -> Cmd-[
   - type: basic
@@ -685,7 +685,7 @@ rules:
       modifiers:
       - left_command
       repeat: false
-    conditions: *edit_1_l
+    conditions: *edit_1_r
 
   # ' -> Shift-Ctrl-]
   - type: basic
@@ -697,7 +697,7 @@ rules:
       - left_shift
       - left_control
       repeat: false
-    conditions: *edit_1_l
+    conditions: *edit_1_r
 
   # N -> Delete
   - type: basic
@@ -705,7 +705,7 @@ rules:
       key_code: "n"
     to:
     - key_code: delete_or_backspace
-    conditions: *edit_1_l
+    conditions: *edit_1_r
 
   # M -> Delete Forward
   - type: basic
@@ -713,7 +713,7 @@ rules:
       key_code: m
     to:
     - key_code: delete_forward
-    conditions: *edit_1_l
+    conditions: *edit_1_r
 
   # , -> Ctrl-A
   - type: basic
@@ -724,7 +724,7 @@ rules:
       modifiers:
       - left_control
       repeat: false
-    conditions: *edit_1_l
+    conditions: *edit_1_r
 
   # . -> Ctrl-E
   - type: basic
@@ -735,7 +735,7 @@ rules:
       modifiers:
       - left_control
       repeat: false
-    conditions: *edit_1_l
+    conditions: *edit_1_r
 
   # / -> LCmd-`
   - type: basic
@@ -745,7 +745,7 @@ rules:
     - key_code: grave_accent_and_tilde
       modifiers:
       - left_command
-    conditions: *edit_1_l
+    conditions: *edit_1_r
 
   # }}}
 
@@ -760,7 +760,7 @@ rules:
       modifiers:
       - fn
       repeat: false
-    conditions: *edit_1_r
+    conditions: *edit_1_l
 
   # 2 -> Fn-F2 (for Excel)
   - type: basic
@@ -771,7 +771,7 @@ rules:
       modifiers:
       - fn
       repeat: false
-    conditions: *edit_1_r
+    conditions: *edit_1_l
 
   # }}}
 
