@@ -191,7 +191,7 @@ rules:
     # }}}
     to:
     - set_variable:
-        name: edit_1_r
+        name: edit_1_l
         value: true
         key_up_value: false
     parameters: *threshold_ms
